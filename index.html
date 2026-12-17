@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Portfolio | Tavon Blowe</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #111c30;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #26364f;
+        }
+
+        header h2 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .hero span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #a8b5ca;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 8px;
+        }
+
+        .btn:hover {
+            background: #0369a1;
+        }
+
+        section {
+            padding: 65px 8%;
+        }
+
+        section h2 {
+            font-size: 28px;
+            color: #38bdf8;
+            margin-bottom: 25px;
+        }
+
+        .about {
+            background: #111c30;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111c30;
+            padding: 25px;
+            border: 1px solid #26364f;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #a8b5ca;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skills span {
+            background: #172840;
+            color: #38bdf8;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid #26364f;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111c30;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Tavon Blowe | Cybersecurity</h2>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Cybersecurity Student &<br><span>Aspiring Security Professional</span></h1>
+
+    <p>
+        Welcome to my cybersecurity portfolio. I am a Cybersecurity
+        student at Old Dominion University building technical skills
+        through academic coursework, hands-on labs, and independent projects.
+        My goal is to apply what I learn to real-world security challenges
+        and continue growing in the cybersecurity field.
+    </p>
+
+    <a href="#projects" class="btn">Explore My Projects</a>
+    <a href="#contact" class="btn">Contact Me</a>
+</div>
+
+<section class="about" id="about">
+    <h2>About Me</h2>
+
+    <p>
+        I am currently pursuing a degree in Cybersecurity at Old Dominion
+        University. Through my coursework, I have gained experience with
+        networking, system security, programming, ethical hacking, and
+        security analysis.
+    </p>
+
+    <p>
+        I enjoy working through technical challenges, learning new tools,
+        and developing practical skills. I am interested in opportunities
+        that will allow me to gain professional experience and contribute
+        to a cybersecurity team.
+    </p>
+</section>
+
+<section id="education">
+    <h2>Education</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Old Dominion University</h3>
+            <p>Bachelor's Degree in Cybersecurity</p>
+            <p>Cybersecurity coursework, technical labs, and projects.</p>
+        </div>
+
+        <div class="card">
+            <h3>Laurel Ridge Community College</h3>
+            <p>Associate Degree</p>
+            <p>Previous college education and academic foundation.</p>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Cybersecurity Projects</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Python Sports Trivia Client-Server Application</h3>
+            <p>
+                Developed a Python socket-based trivia application featuring
+                user registration, authentication, encrypted communication,
+                game difficulty, timers, and a leaderboard.
+            </p>
+            <p><br><strong>Tools:</strong> Python, sockets, encryption</p>
+        </div>
+
+        <div class="card">
+            <h3>Network Traffic Analysis</h3>
+            <p>
+                Used Wireshark to examine network traffic, investigate
+                ICMP and DNS communication, and analyze FTP traffic
+                to understand network behavior and security risks.
+            </p>
+            <p><br><strong>Tools:</strong> Wireshark, Linux, networking</p>
+        </div>
+
+        <div class="card">
+            <h3>Firewall Configuration and Security Testing</h3>
+            <p>
+                Configured pfSense firewall rules in a virtual lab environment
+                to control network traffic, test connectivity, and evaluate
+                how filtering rules affect access to network services.
+            </p>
+            <p><br><strong>Tools:</strong> pfSense, Kali Linux, virtual machines</p>
+        </div>
+
+        <div class="card">
+            <h3>Hospital Cybersecurity Risk Assessment</h3>
+            <p>
+                Developing a Governance, Risk, and Compliance project
+                focused on identifying cybersecurity risks, evaluating
+                threats to hospital systems, and recommending security
+                controls to improve protection.
+            </p>
+            <p><br><strong>Focus:</strong> Risk assessment, GRC, security controls</p>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="skills">
+    <h2>Technical Skills</h2>
+
+    <div class="skills">
+        <span>Python</span>
+        <span>Linux</span>
+        <span>Kali Linux</span>
+        <span>Wireshark</span>
+        <span>pfSense</span>
+        <span>Networking</span>
+        <span>TCP/IP</span>
+        <span>Network Traffic Analysis</span>
+        <span>Encryption</span>
+        <span>User Authentication</span>
+        <span>Vulnerability Assessment</span>
+        <span>Cybersecurity Risk Assessment</span>
+        <span>Windows Security Labs</span>
+    </div>
+</section>
+
+<section id="resume">
+    <h2>Resume</h2>
+
+    <p>
+        View my resume to learn more about my education, technical skills,
+        projects, and professional interests.
+    </p>
+
+    <a href="resume.pdf" class="btn" target="_blank">View Resume</a>
+</section>
+
+<section class="about" id="contact">
+    <h2>Contact Me</h2>
+
+    <p>
+        I am interested in cybersecurity internships, entry-level
+        opportunities, and professional development.
+    </p>
+
+    <p>
+        GitHub:
+        <a href="https://github.com/tblowe153" style="color:#38bdf8;">
+            github.com/tblowe153
+        </a>
+    </p>
+
+    <p>
+        Email: Add your professional email here
+    </p>
+</section>
+
+<footer>
+    <p>&copy; 2026 Tavon Blowe | Cybersecurity Portfolio</p>
+</footer>
+
+</body>
+</html>
