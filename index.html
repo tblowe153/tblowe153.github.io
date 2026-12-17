@@ -73,9 +73,8 @@
 
         .hero {
             padding: 110px 0 100px;
-            background:
-                radial-gradient(circle at top right,
-                #123052 0%, #080d18 55%);
+            background: radial-gradient(circle at top right,
+                #123052 0%, #080d18 60%);
         }
 
         .tag {
@@ -160,7 +159,8 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit,
+                minmax(260px, 1fr));
             gap: 25px;
         }
 
@@ -192,6 +192,18 @@
         .card .tools {
             color: #38bdf8;
             font-size: 13px;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #38bdf8;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .project-link:hover {
+            color: white;
         }
 
         .education-card {
@@ -283,7 +295,10 @@
 
 <section class="hero">
     <div class="container">
-        <div class="tag">Cybersecurity | Networking | Security Analysis</div>
+
+        <div class="tag">
+            Cybersecurity | Networking | Security Analysis
+        </div>
 
         <h1>
             Tavon Blowe<br>
@@ -298,16 +313,20 @@
             and continued growth in the cybersecurity field.
         </p>
 
-        <a href="#projects" class="button">Explore My Projects</a>
+        <a href="#projects" class="button">
+            Explore My Projects
+        </a>
 
         <a href="#contact" class="button button-outline">
             Get In Touch
         </a>
+
     </div>
 </section>
 
 <section class="about-section" id="about">
     <div class="container">
+
         <div class="section-label">Introduction</div>
         <h2 class="section-title">About Me</h2>
 
@@ -325,15 +344,18 @@
             technical and analytical skills while preparing for
             opportunities in the cybersecurity industry.
         </p>
+
     </div>
 </section>
 
 <section id="education">
     <div class="container">
+
         <div class="section-label">Academic Background</div>
         <h2 class="section-title">Education</h2>
 
         <div class="grid">
+
             <div class="card education-card">
                 <h3>Old Dominion University</h3>
                 <p>Bachelor's Degree in Cybersecurity</p>
@@ -352,12 +374,15 @@
                     academic and technical growth.
                 </p>
             </div>
+
         </div>
+
     </div>
 </section>
 
 <section class="about-section" id="projects">
     <div class="container">
+
         <div class="section-label">Hands-On Experience</div>
         <h2 class="section-title">Cybersecurity Projects</h2>
 
@@ -365,62 +390,89 @@
 
             <div class="card">
                 <h3>Python Client-Server Application</h3>
+
                 <p>
                     Developed a Sports Trivia application using
                     Python sockets. Implemented account creation,
                     user authentication, encrypted communication,
                     difficulty settings, timers, and a leaderboard.
                 </p>
+
                 <div class="tools">
                     Python | Socket Programming | Encryption
                 </div>
+
+                <a href="projects/python-trivia.html"
+                   class="project-link">
+                    View Project →
+                </a>
             </div>
 
             <div class="card">
                 <h3>Network Traffic Analysis</h3>
+
                 <p>
                     Used Wireshark to analyze ICMP, DNS, and FTP
                     traffic. Investigated network communication
                     and examined security concerns involving
                     unencrypted protocols.
                 </p>
+
                 <div class="tools">
                     Wireshark | Networking | Linux
                 </div>
+
+                <a href="#" class="project-link">
+                    Project Page Coming Soon
+                </a>
             </div>
 
             <div class="card">
                 <h3>Firewall Configuration and Testing</h3>
+
                 <p>
                     Configured pfSense firewall rules in a virtual
                     lab to control network access, test connectivity,
                     and evaluate the effects of filtering rules
                     on network services.
                 </p>
+
                 <div class="tools">
                     pfSense | Kali Linux | Network Security
                 </div>
+
+                <a href="#" class="project-link">
+                    Project Page Coming Soon
+                </a>
             </div>
 
             <div class="card">
                 <h3>Hospital Cybersecurity Risk Assessment</h3>
+
                 <p>
                     Developing a GRC portfolio project focused on
                     identifying cybersecurity risks in a medium-sized
                     hospital and recommending security controls
                     to improve protection.
                 </p>
+
                 <div class="tools">
                     GRC | Risk Assessment | Security Controls
                 </div>
+
+                <a href="#" class="project-link">
+                    Project Page Coming Soon
+                </a>
             </div>
 
         </div>
+
     </div>
 </section>
 
 <section id="skills">
     <div class="container">
+
         <div class="section-label">Technical Knowledge</div>
         <h2 class="section-title">Skills & Technologies</h2>
 
@@ -440,11 +492,13 @@
             <span class="skill">Risk Assessment</span>
             <span class="skill">Windows Security Labs</span>
         </div>
+
     </div>
 </section>
 
 <section class="about-section" id="resume">
     <div class="container">
+
         <div class="section-label">Professional Background</div>
         <h2 class="section-title">Resume</h2>
 
@@ -458,15 +512,18 @@
         <a href="resume.pdf" class="button" target="_blank">
             View My Resume
         </a>
+
     </div>
 </section>
 
 <section id="contact">
     <div class="container">
+
         <div class="section-label">Connect With Me</div>
         <h2 class="section-title">Contact</h2>
 
         <div class="contact-box">
+
             <p>
                 I am interested in cybersecurity internships,
                 professional opportunities, and continuing
@@ -478,10 +535,10 @@
                 GitHub Profile
             </a>
 
-            <!-- Add your professional email address below -->
-            <!-- Example: mailto:yourname@email.com -->
+            <!-- Add your professional email address here -->
 
         </div>
+
     </div>
 </section>
 
@@ -491,4 +548,5 @@
 
 </body>
 </html>
+
 
