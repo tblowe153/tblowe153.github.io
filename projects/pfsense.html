@@ -2,989 +2,557 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sword vs. Shield | Cybersecurity Portfolio</title>
 
-    <title>Sword vs. Shield | pfSense Firewall Project</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <meta name="description" content="Cybersecurity portfolio project involving Nmap network reconnaissance, pfSense firewall configuration, traffic filtering, and security testing.">
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    line-height: 1.7;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+header {
+    background: #111c32;
+    padding: 20px 8%;
+    border-bottom: 1px solid #263650;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
+header a {
+    color: #67e8f9;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #080d18;
-            color: #e2e8f0;
-            line-height: 1.7;
-        }
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
 
-        header {
-            background: #0f172a;
-            border-bottom: 1px solid #1e293b;
-            padding: 18px 8%;
-        }
+.hero {
+    padding: 45px 0;
+}
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+.hero h1 {
+    font-size: 42px;
+    color: #67e8f9;
+    line-height: 1.2;
+}
 
-        nav a {
-            color: #e2e8f0;
-            text-decoration: none;
-            margin-left: 18px;
-            font-size: 14px;
-        }
+.subtitle {
+    color: #94a3b8;
+    font-size: 18px;
+}
 
-        nav a:hover {
-            color: #38bdf8;
-        }
+section {
+    margin: 40px 0;
+    padding: 28px;
+    background: #111c32;
+    border: 1px solid #263650;
+    border-radius: 12px;
+}
 
-        .logo {
-            color: #38bdf8;
-            font-weight: bold;
-            font-size: 20px;
-        }
+h2 {
+    color: #67e8f9;
+    margin-top: 0;
+}
 
-        .container {
-            width: 85%;
-            max-width: 1100px;
-            margin: auto;
-        }
+h3 {
+    color: #bae6fd;
+}
 
-        .hero {
-            padding: 90px 0 70px;
-        }
+ul {
+    padding-left: 25px;
+}
 
-        .tag {
-            color: #38bdf8;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 13px;
-            font-weight: bold;
-        }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
 
-        h1 {
-            font-size: 44px;
-            line-height: 1.2;
-            margin: 18px 0;
-            color: #f8fafc;
-        }
+th, td {
+    border: 1px solid #334155;
+    padding: 12px;
+    text-align: left;
+}
 
-        h2 {
-            color: #38bdf8;
-            margin-bottom: 22px;
-            font-size: 28px;
-        }
+th {
+    background: #1e293b;
+    color: #67e8f9;
+}
 
-        h3 {
-            color: #f8fafc;
-            margin-bottom: 12px;
-            font-size: 19px;
-        }
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
 
-        p {
-            margin-bottom: 16px;
-            color: #cbd5e1;
-        }
+.gallery figure {
+    margin: 0;
+    background: #0b1120;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    overflow: hidden;
+}
 
-        section {
-            padding: 50px 0;
-            border-top: 1px solid #1e293b;
-        }
+.gallery img {
+    width: 100%;
+    display: block;
+    height: auto;
+}
 
-        .subtitle {
-            font-size: 18px;
-            color: #94a3b8;
-            max-width: 780px;
-        }
+.gallery figcaption {
+    padding: 14px;
+    font-size: 14px;
+    color: #cbd5e1;
+}
 
-        .card {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 12px;
-            padding: 26px;
-            margin-bottom: 20px;
-        }
+.tag {
+    display: inline-block;
+    background: #164e63;
+    color: #a5f3fc;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin: 4px;
+}
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
-        }
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #263650;
+    color: #94a3b8;
+}
 
-        ul {
-            padding-left: 22px;
-            color: #cbd5e1;
-        }
+.button {
+    display: inline-block;
+    background: #0891b2;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 15px;
+}
 
-        li {
-            margin-bottom: 12px;
-        }
+.button:hover {
+    background: #0e7490;
+}
 
-        .label {
-            display: inline-block;
-            background: #082f49;
-            color: #7dd3fc;
-            padding: 6px 13px;
-            border-radius: 20px;
-            font-size: 13px;
-            margin: 5px 5px 5px 0;
-        }
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
 
-        .button {
-            display: inline-block;
-            padding: 12px 22px;
-            margin-top: 15px;
-            background: #0284c7;
-            color: white;
-            border-radius: 7px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.2s;
-        }
+    section {
+        padding: 20px;
+    }
 
-        .button:hover {
-            background: #0369a1;
-            transform: translateY(-2px);
-        }
-
-        .button-secondary {
-            background: #172033;
-            border: 1px solid #334155;
-        }
-
-        .button-secondary:hover {
-            background: #1e293b;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin-top: 30px;
-        }
-
-        .gallery-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: 0.2s;
-        }
-
-        .gallery-item:hover {
-            border-color: #38bdf8;
-            transform: translateY(-3px);
-        }
-
-        .gallery-item img {
-            display: block;
-            width: 100%;
-            height: auto;
-            background: #020617;
-        }
-
-        .caption {
-            padding: 20px;
-        }
-
-        .caption h3 {
-            color: #38bdf8;
-            font-size: 17px;
-        }
-
-        .caption p {
-            font-size: 14px;
-            margin-bottom: 0;
-        }
-
-        .note {
-            background: #172033;
-            border-left: 4px solid #38bdf8;
-            padding: 22px;
-            border-radius: 6px;
-            margin-top: 25px;
-        }
-
-        .note p {
-            margin-bottom: 0;
-        }
-
-        .highlight {
-            color: #7dd3fc;
-            font-weight: bold;
-        }
-
-        .table-wrapper {
-            overflow-x: auto;
-            margin-top: 20px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 600px;
-            background: #0f172a;
-        }
-
-        th, td {
-            padding: 15px;
-            border: 1px solid #334155;
-            text-align: left;
-            color: #cbd5e1;
-        }
-
-        th {
-            color: #7dd3fc;
-            background: #172033;
-        }
-
-        footer {
-            text-align: center;
-            padding: 35px 20px;
-            border-top: 1px solid #1e293b;
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        footer a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-
-        @media (max-width: 700px) {
-            .container {
-                width: 90%;
-            }
-
-            h1 {
-                font-size: 34px;
-            }
-
-            h2 {
-                font-size: 24px;
-            }
-
-            .hero {
-                padding: 65px 0 45px;
-            }
-
-            nav {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            nav a {
-                margin-left: 0;
-                margin-right: 14px;
-            }
-
-            section {
-                padding: 38px 0;
-            }
-
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    table {
+        font-size: 13px;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <nav>
-        <a href="../index.html" class="logo">Cybersecurity Portfolio</a>
-
-        <div>
-            <a href="../index.html">Home</a>
-            <a href="../index.html#about">About</a>
-            <a href="../index.html#projects">Projects</a>
-            <a href="../index.html#contact">Contact</a>
-        </div>
-    </nav>
+    <a href="../index.html">← Back to Cybersecurity Portfolio</a>
 </header>
 
-<main class="container">
+<main>
 
-    <!-- HERO -->
+<div class="hero">
+    <p class="subtitle">CYSE 301 | Cybersecurity Techniques & Operations</p>
+    <h1>Sword vs. Shield: pfSense Firewall Project</h1>
+    <p>
+        A hands-on cybersecurity lab focused on network reconnaissance,
+        firewall configuration, traffic filtering, and security testing.
+    </p>
 
-    <div class="hero">
-        <p class="tag">CYSE 301 | Cybersecurity Techniques & Operations</p>
+    <span class="tag">pfSense</span>
+    <span class="tag">Nmap</span>
+    <span class="tag">Kali Linux</span>
+    <span class="tag">Network Security</span>
+    <span class="tag">Firewall Testing</span>
+</div>
 
-        <h1>Sword vs. Shield</h1>
+<section>
+    <h2>Project Overview</h2>
+    <p>
+        In this CYSE 301 project, I used Nmap to scan a lab network and
+        identify active hosts, open ports, services, and possible operating
+        systems. I then worked with pfSense to create firewall rules intended
+        to control traffic between an external Kali Linux machine and an
+        internal network.
+    </p>
 
-        <p class="subtitle">
-            Network Reconnaissance, Firewall Configuration,
-            and Security Testing
-        </p>
+    <p>
+        After configuring the firewall, I tested the rules using network
+        connections and additional scans. The goal was to understand how
+        firewall rules affect network access and how to verify whether
+        security controls are working as intended.
+    </p>
+</section>
 
-        <p>
-            A hands-on cybersecurity project involving Nmap network
-            scanning, service identification, pfSense firewall rules,
-            and testing network defenses against traffic from an
-            external testing machine.
-        </p>
+<section>
+    <h2>Project Objectives</h2>
+    <ul>
+        <li>Discover active hosts on a network using Nmap.</li>
+        <li>Identify open ports, services, and likely operating systems.</li>
+        <li>Review potential security concerns associated with exposed services.</li>
+        <li>Configure pfSense WAN firewall rules.</li>
+        <li>Test ICMP traffic filtering and network access restrictions.</li>
+        <li>Allow FTP traffic while attempting to block other traffic.</li>
+        <li>Compare scan results before and after firewall configuration.</li>
+        <li>Evaluate the effectiveness and limitations of firewall rules.</li>
+    </ul>
+</section>
 
-        <div style="margin-top: 22px;">
-            <span class="label">pfSense</span>
-            <span class="label">Nmap</span>
-            <span class="label">Network Reconnaissance</span>
-            <span class="label">Firewall Rules</span>
-            <span class="label">Kali Linux</span>
-            <span class="label">Security Testing</span>
-        </div>
+<section>
+    <h2>Lab Environment</h2>
 
-        <a href="../index.html#projects" class="button">
-            ← Back to Projects
-        </a>
+    <table>
+        <tr>
+            <th>System</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>External Kali Linux</td>
+            <td>External scanning and connectivity testing</td>
+        </tr>
+        <tr>
+            <td>Internal Kali Linux</td>
+            <td>Internal network monitoring with Wireshark</td>
+        </tr>
+        <tr>
+            <td>pfSense</td>
+            <td>Firewall and network traffic control</td>
+        </tr>
+        <tr>
+            <td>Ubuntu</td>
+            <td>Internal host used for FTP and SSH testing</td>
+        </tr>
+        <tr>
+            <td>Windows Server</td>
+            <td>Internal host identified during network scanning</td>
+        </tr>
+    </table>
 
-        <a href="#screenshots" class="button button-secondary">
-            View Lab Screenshots
-        </a>
+    <p>
+        The lab used an external network of 192.168.217.0/24 and an internal
+        network of 192.168.10.0/24.
+    </p>
+</section>
+
+<section>
+    <h2>Network Reconnaissance Results</h2>
+
+    <p>
+        My Nmap scan identified four active devices on the internal network.
+        The scan revealed several services that could require additional
+        security review.
+    </p>
+
+    <table>
+        <tr>
+            <th>IP Address</th>
+            <th>Open Ports</th>
+            <th>Services Identified</th>
+            <th>Likely OS</th>
+        </tr>
+        <tr>
+            <td>192.168.10.2</td>
+            <td>53, 80, 443</td>
+            <td>DNS, nginx HTTP/HTTPS</td>
+            <td>FreeBSD (estimated)</td>
+        </tr>
+        <tr>
+            <td>192.168.10.13</td>
+            <td>8000, 8089</td>
+            <td>Splunk HTTP/HTTPS services</td>
+            <td>Not identified</td>
+        </tr>
+        <tr>
+            <td>192.168.10.18</td>
+            <td>21, 22</td>
+            <td>vsftpd 3.0.5, OpenSSH 8.9p1</td>
+            <td>Linux (estimated)</td>
+        </tr>
+        <tr>
+            <td>192.168.10.19</td>
+            <td>135, 139, 445</td>
+            <td>Microsoft RPC, NetBIOS, SMB</td>
+            <td>Windows Server 2022 (estimated)</td>
+        </tr>
+    </table>
+
+    <p>
+        These operating system results were Nmap estimates, not confirmed
+        identifications. Open ports indicated available services but did not
+        automatically prove that those services were vulnerable.
+    </p>
+</section>
+
+<section>
+    <h2>Firewall Configuration and Testing</h2>
+
+    <p>
+        I created pfSense WAN rules to restrict traffic from External Kali
+        to the internal network. I first tested ICMP filtering and then
+        configured a rule intended to allow FTP traffic to the Ubuntu host
+        while blocking other traffic.
+    </p>
+
+    <p>
+        During testing, FTP on port 21 was reachable from External Kali.
+        However, SSH on port 22 also remained accessible. I checked the
+        source and destination addresses, firewall interface, and rule order,
+        but I was unable to determine why the blocking rule did not fully
+        restrict the traffic.
+    </p>
+
+    <p>
+        This showed me the importance of validating firewall configurations
+        through actual testing instead of assuming that a rule is working
+        just because it has been created.
+    </p>
+</section>
+
+<section>
+    <h2>Security Findings</h2>
+
+    <h3>FTP on Ubuntu</h3>
+    <p>
+        Standard FTP may transmit usernames, passwords, and data without
+        encryption. This makes it a potential security concern, especially
+        when traffic crosses an untrusted network.
+    </p>
+
+    <h3>SSH on Ubuntu</h3>
+    <p>
+        SSH provides encrypted remote access, but access should still be
+        restricted to authorized users and systems. In my lab, SSH remained
+        reachable even though I intended to block other traffic.
+    </p>
+
+    <h3>SMB and Windows Networking</h3>
+    <p>
+        SMB and related Windows networking services can expose shared
+        resources if improperly configured. Their presence requires
+        configuration review and additional security testing.
+    </p>
+
+    <h3>Splunk Services</h3>
+    <p>
+        Splunk web and management services may provide access to sensitive
+        logs or administrative functions. Access should be restricted to
+        authorized systems and users.
+    </p>
+
+    <h3>Firewall Rule Validation</h3>
+    <p>
+        My testing demonstrated that firewall configuration and firewall
+        effectiveness are not the same thing. Additional troubleshooting
+        was necessary because the intended traffic restrictions were
+        not fully achieved.
+    </p>
+</section>
+
+<section>
+    <h2>Before and After Testing</h2>
+
+    <p>
+        I ran Nmap before and after configuring the firewall rules to
+        compare the results.
+    </p>
+
+    <table>
+        <tr>
+            <th>Test</th>
+            <th>Result</th>
+        </tr>
+        <tr>
+            <td>Initial network scan</td>
+            <td>Four active internal hosts identified.</td>
+        </tr>
+        <tr>
+            <td>ICMP filtering</td>
+            <td>Firewall rule created and ping behavior tested.</td>
+        </tr>
+        <tr>
+            <td>FTP connectivity</td>
+            <td>FTP remained reachable from External Kali.</td>
+        </tr>
+        <tr>
+            <td>SSH connectivity</td>
+            <td>SSH port 22 remained open despite the intended restriction.</td>
+        </tr>
+        <tr>
+            <td>Post-firewall Nmap scan</td>
+            <td>The same open services remained visible; intended blocking was incomplete.</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>Project Screenshots</h2>
+    <p>
+        These screenshots document the network reconnaissance, firewall
+        configuration, and connectivity testing completed during the lab.
+    </p>
+
+    <div class="gallery">
+
+        <figure>
+            <img src="../images/pfsense/01-wireshark-traffic-capture.jpg"
+                 alt="Wireshark traffic capture during network scanning">
+            <figcaption>
+                <strong>1. Wireshark Traffic Capture</strong><br>
+                Monitoring network traffic during the reconnaissance activity.
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="../images/pfsense/02-external-kali-nmap-scan.jpg"
+                 alt="External Kali Nmap network scan">
+            <figcaption>
+                <strong>2. External Kali Nmap Scan</strong><br>
+                Scanning the internal network to identify active hosts and services.
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="../images/pfsense/03-nmap-ubuntu-service-detection.jpg"
+                 alt="Nmap Ubuntu service detection">
+            <figcaption>
+                <strong>3. Ubuntu Service Detection</strong><br>
+                Identifying FTP and SSH services running on the Ubuntu host.
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="../images/pfsense/04-nmap-windows-server-detection.jpg"
+                 alt="Nmap Windows Server detection">
+            <figcaption>
+                <strong>4. Windows Server Detection</strong><br>
+                Identifying Windows networking services and estimating the operating system.
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="../images/pfsense/05-pfsense-wan-icmp-block-rule.jpg"
+                 alt="pfSense WAN ICMP blocking rule">
+            <figcaption>
+                <strong>5. pfSense WAN ICMP Rule</strong><br>
+                Configuring a firewall rule to block ICMP traffic.
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="../images/pfsense/06-icmp-ping-test.jpg"
+                 alt="ICMP ping connectivity test">
+            <figcaption>
+                <strong>6. ICMP Ping Test</strong><br>
+                Testing network connectivity after configuring the ICMP rule.
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="../images/pfsense/07-pfsense-wan-network-block-rule.jpg"
+                 alt="pfSense WAN network blocking rule">
+            <figcaption>
+                <strong>7. pfSense Network Blocking Rule</strong><br>
+                Configuring a WAN rule intended to restrict traffic to the internal network.
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="../images/pfsense/08-icmp-blocking-test.jpg"
+                 alt="ICMP blocking verification test">
+            <figcaption>
+                <strong>8. ICMP Blocking Test</strong><br>
+                Testing the effect of the firewall rule on ping traffic.
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="../images/pfsense/09-ftp-connection-test.jpg"
+                 alt="FTP connection test to Ubuntu">
+            <figcaption>
+                <strong>9. FTP Connection Test</strong><br>
+                Verifying that FTP on port 21 remained accessible from External Kali.
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="../images/pfsense/10-ssh-port-22-still-open.jpg"
+                 alt="SSH port 22 still accessible">
+            <figcaption>
+                <strong>10. SSH Port 22 Still Open</strong><br>
+                Documenting the unexpected result that SSH remained accessible.
+            </figcaption>
+        </figure>
+
     </div>
-
-    <!-- OVERVIEW -->
-
-    <section id="overview">
-        <h2>Project Overview</h2>
-
-        <div class="card">
-            <p>
-                Sword vs. Shield was a cybersecurity lab focused
-                on network reconnaissance and firewall defense.
-                I used Nmap from an External Kali virtual machine
-                to scan a network while monitoring traffic from
-                an Internal Kali virtual machine using Wireshark.
-            </p>
-
-            <p>
-                I identified active hosts, open ports, running
-                services, and possible operating system information.
-                After reviewing the scan results, I investigated
-                potential security concerns and configured pfSense
-                WAN firewall rules to control traffic entering
-                the internal network.
-            </p>
-
-            <p>
-                I then tested the firewall configuration by
-                attempting connections and running another Nmap
-                scan to compare the results.
-            </p>
-
-            <p>
-                This project gave me practical experience with
-                network discovery, firewall configuration,
-                access control, and evaluating whether defensive
-                rules were actually working as intended.
-            </p>
-        </div>
-    </section>
-
-    <!-- OBJECTIVES -->
-
-    <section id="objectives">
-        <h2>Project Objectives</h2>
-
-        <div class="card">
-            <ul>
-                <li>Use Nmap to identify active devices on a subnet.</li>
-                <li>Discover open ports and running network services.</li>
-                <li>Review operating system detection results.</li>
-                <li>Monitor scanning activity using Wireshark.</li>
-                <li>Identify potential security risks associated with exposed services.</li>
-                <li>Configure pfSense WAN firewall rules.</li>
-                <li>Allow selected traffic while attempting to restrict other traffic.</li>
-                <li>Test firewall behavior using network connections and Nmap scans.</li>
-                <li>Compare results and evaluate the effectiveness of the firewall configuration.</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- NETWORK DISCOVERY -->
-
-    <section id="reconnaissance">
-        <h2>Network Reconnaissance</h2>
-
-        <div class="card">
-            <p>
-                I used Nmap from External Kali to scan the
-                192.168.10.0/24 lab network and identify devices
-                and services that were reachable from the testing
-                machine.
-            </p>
-
-            <p>
-                The scan identified four active hosts with
-                different services exposed. These included
-                a DNS and nginx server, a Splunk system,
-                an Ubuntu machine running FTP and SSH,
-                and a Windows Server system supporting
-                RPC, NetBIOS, and SMB.
-            </p>
-
-            <p>
-                Nmap also provided operating system detection
-                results. These results were treated as estimates
-                rather than confirmed operating system identities.
-            </p>
-        </div>
-
-        <h3>Identified Hosts and Services</h3>
-
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>IP Address</th>
-                        <th>Open Ports</th>
-                        <th>Services</th>
-                        <th>OS Detection</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>192.168.10.2</td>
-                        <td>53, 80, 443</td>
-                        <td>DNS, nginx HTTP/HTTPS</td>
-                        <td>FreeBSD 11.2 (97% guess)</td>
-                    </tr>
-
-                    <tr>
-                        <td>192.168.10.13</td>
-                        <td>8000, 8089</td>
-                        <td>Splunk HTTP/HTTPS</td>
-                        <td>Not identified</td>
-                    </tr>
-
-                    <tr>
-                        <td>192.168.10.18</td>
-                        <td>21, 22</td>
-                        <td>vsftpd 3.0.5, OpenSSH 8.9p1</td>
-                        <td>Linux (92% guess)</td>
-                    </tr>
-
-                    <tr>
-                        <td>192.168.10.19</td>
-                        <td>135, 139, 445</td>
-                        <td>Microsoft RPC, NetBIOS, SMB</td>
-                        <td>Windows Server 2022 (97% guess)</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="note">
-            <p>
-                <strong>Important:</strong>
-                An open port indicates that a service is reachable
-                during the scan. It does not automatically confirm
-                that the service is vulnerable or exploitable.
-                Additional testing is needed to verify actual risks.
-            </p>
-        </div>
-    </section>
-
-    <!-- SECURITY ANALYSIS -->
-
-    <section id="security-analysis">
-        <h2>Security Analysis</h2>
-
-        <div class="grid">
-
-            <div class="card">
-                <h3>Ubuntu FTP and SSH</h3>
-
-                <p>
-                    The Ubuntu host at 192.168.10.18 had
-                    FTP on port 21 and SSH on port 22 open.
-                </p>
-
-                <p>
-                    FTP was a significant concern because
-                    standard FTP does not encrypt login
-                    credentials by default.
-                </p>
-
-                <p class="highlight">
-                    Recommended action: Use SFTP or FTPS
-                    and enforce strong authentication.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Windows SMB Services</h3>
-
-                <p>
-                    The Windows Server host had ports
-                    135, 139, and 445 open for RPC,
-                    NetBIOS, and SMB-related communication.
-                </p>
-
-                <p>
-                    Improper permissions or configurations
-                    could expose file shares or create
-                    opportunities for unauthorized access.
-                </p>
-
-                <p class="highlight">
-                    Recommended action: Review SMB access,
-                    permissions, and system security updates.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Splunk Services</h3>
-
-                <p>
-                    The Splunk host had ports 8000 and 8089
-                    open. These services support Splunk's
-                    web interface and management functions.
-                </p>
-
-                <p>
-                    Unauthorized access to these interfaces
-                    could expose logs or administrative
-                    functionality depending on configuration.
-                </p>
-
-                <p class="highlight">
-                    Recommended action: Restrict access
-                    and enforce strong authentication.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>DNS and Web Services</h3>
-
-                <p>
-                    The host at 192.168.10.2 had DNS,
-                    HTTP, and HTTPS services available.
-                </p>
-
-                <p>
-                    Misconfiguration or outdated software
-                    could create risks, but the scan alone
-                    did not establish that these services
-                    were vulnerable.
-                </p>
-
-                <p class="highlight">
-                    Recommended action: Review configurations,
-                    patch systems, and restrict DNS access
-                    where appropriate.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- FIREWALL CONFIGURATION -->
-
-    <section id="firewall">
-        <h2>pfSense Firewall Configuration</h2>
-
-        <div class="card">
-            <p>
-                In the second part of the lab, I configured
-                pfSense WAN firewall rules to control traffic
-                from External Kali to the internal network.
-            </p>
-
-            <p>
-                The goal was to allow FTP traffic from
-                External Kali to the Ubuntu host while
-                blocking other traffic from that source
-                to the LAN.
-            </p>
-
-            <p>
-                The lab testing machine used source IP
-                192.168.217.3, and the Ubuntu destination
-                was 192.168.10.18.
-            </p>
-        </div>
-
-        <h3>Firewall Rules Created</h3>
-
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Rule</th>
-                        <th>Interface</th>
-                        <th>Action</th>
-                        <th>Source IP</th>
-                        <th>Destination</th>
-                        <th>Protocol / Port</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>WAN</td>
-                        <td>Pass</td>
-                        <td>192.168.217.3</td>
-                        <td>192.168.10.18</td>
-                        <td>TCP 21 (FTP)</td>
-                    </tr>
-
-                    <tr>
-                        <td>2</td>
-                        <td>WAN</td>
-                        <td>Block</td>
-                        <td>192.168.217.3</td>
-                        <td>192.168.10.0/24</td>
-                        <td>Any</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="note">
-            <p>
-                <strong>Firewall objective:</strong>
-                Permit the selected FTP connection while
-                restricting other traffic from External
-                Kali to the internal subnet.
-            </p>
-        </div>
-    </section>
-
-    <!-- TESTING -->
-
-    <section id="testing">
-        <h2>Firewall Testing & Results</h2>
-
-        <div class="card">
-            <p>
-                After configuring the firewall rules,
-                I tested connectivity from External Kali
-                to the Ubuntu system and ran another
-                Nmap scan to evaluate the results.
-            </p>
-
-            <p>
-                FTP on port 21 was reachable, which
-                matched the intended allowed connection.
-                However, SSH on port 22 also remained
-                accessible.
-            </p>
-
-            <p>
-                I checked the source and destination
-                IP addresses, firewall rule order,
-                and WAN interface. I was unable to
-                determine why the blocking rule did
-                not restrict all of the traffic as intended.
-            </p>
-
-            <p>
-                The follow-up Nmap scan continued to
-                identify the same four hosts and the
-                same open services.
-            </p>
-        </div>
-
-        <h3>Observed Results</h3>
-
-        <div class="grid">
-
-            <div class="card">
-                <h3>FTP Connection</h3>
-                <p>
-                    FTP to the Ubuntu host on port 21
-                    remained reachable from External Kali.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>SSH Connection</h3>
-                <p>
-                    SSH on port 22 remained accessible
-                    even though the intention was to
-                    block other traffic.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Follow-Up Nmap Scan</h3>
-                <p>
-                    The same four hosts and previously
-                    detected services remained visible.
-                    The intended firewall restriction
-                    was not fully demonstrated.
-                </p>
-            </div>
-
-        </div>
-
-        <div class="note">
-            <p>
-                <strong>Result:</strong>
-                The lab demonstrated the importance
-                of validating firewall rules through
-                testing. Configuring a rule is not
-                enough to confirm that the intended
-                traffic is being restricted.
-            </p>
-        </div>
-    </section>
-
-    <!-- SCREENSHOTS -->
-
-    <section id="screenshots">
-        <h2>Lab Screenshots</h2>
-
-        <p>
-            These screenshots will document my
-            network scanning, security analysis,
-            pfSense configuration, and firewall
-            testing from the Sword vs. Shield assignment.
-        </p>
-
-        <div class="gallery">
-
-            <div class="gallery-item">
-                <img
-                    src="../images/pfsense/01-nmap-network-scan.png"
-                    alt="Nmap network scanning activity"
-                    loading="lazy">
-
-                <div class="caption">
-                    <h3>01. Network Scanning</h3>
-                    <p>
-                        Using Nmap to discover network
-                        devices and investigate traffic
-                        generated by the scan.
-                    </p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img
-                    src="../images/pfsense/02-nmap-service-detection.png"
-                    alt="Nmap service and operating system detection"
-                    loading="lazy">
-
-                <div class="caption">
-                    <h3>02. Service Detection</h3>
-                    <p>
-                        Identifying open ports, running
-                        services, and estimated operating
-                        systems on scanned hosts.
-                    </p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img
-                    src="../images/pfsense/03-network-host-table.png"
-                    alt="Network host and service inventory table"
-                    loading="lazy">
-
-                <div class="caption">
-                    <h3>03. Network Inventory</h3>
-                    <p>
-                        Organizing scan findings by IP
-                        address, port, service, and
-                        operating system detection.
-                    </p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img
-                    src="../images/pfsense/04-pfsense-wan-rules.png"
-                    alt="pfSense WAN firewall rules"
-                    loading="lazy">
-
-                <div class="caption">
-                    <h3>04. pfSense Firewall Rules</h3>
-                    <p>
-                        Configuring WAN rules to permit
-                        selected FTP traffic and restrict
-                        other connections.
-                    </p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img
-                    src="../images/pfsense/05-ftp-connection-test.png"
-                    alt="FTP connection testing from Kali"
-                    loading="lazy">
-
-                <div class="caption">
-                    <h3>05. FTP Connection Test</h3>
-                    <p>
-                        Testing whether the permitted
-                        FTP connection to Ubuntu
-                        remained reachable.
-                    </p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img
-                    src="../images/pfsense/06-ssh-blocking-test.png"
-                    alt="SSH connectivity testing after firewall configuration"
-                    loading="lazy">
-
-                <div class="caption">
-                    <h3>06. SSH Blocking Test</h3>
-                    <p>
-                        Testing SSH access and identifying
-                        that port 22 remained reachable
-                        despite the intended restriction.
-                    </p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img
-                    src="../images/pfsense/07-post-firewall-scan.png"
-                    alt="Nmap scan after pfSense firewall rules"
-                    loading="lazy">
-
-                <div class="caption">
-                    <h3>07. Post-Firewall Scan</h3>
-                    <p>
-                        Comparing Nmap results after
-                        firewall configuration to
-                        evaluate whether exposure changed.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="note">
-            <p>
-                <strong>Security Note:</strong>
-                This project was conducted in a
-                controlled cybersecurity lab.
-                Screenshots should be reviewed
-                before publishing to avoid exposing
-                sensitive credentials or information
-                from unrelated systems.
-            </p>
-        </div>
-    </section>
-
-    <!-- LESSONS LEARNED -->
-
-    <section id="lessons">
-        <h2>Lessons Learned</h2>
-
-        <div class="card">
-            <p>
-                This project gave me hands-on experience
-                using Nmap to identify devices, open
-                ports, and services on a network.
-                I learned how network reconnaissance
-                can help identify possible security
-                concerns before additional testing
-                is performed.
-            </p>
-
-            <p>
-                I also learned that firewall
-                configuration requires careful
-                testing. Even though I created
-                rules intended to allow FTP and
-                block other traffic, SSH remained
-                accessible and the follow-up scan
-                showed similar results.
-            </p>
-
-            <p>
-                This helped me understand the
-                importance of reviewing firewall
-                interfaces, rule order, network
-                paths, and actual traffic behavior
-                when troubleshooting security controls.
-            </p>
-
-            <p>
-                The experience reinforced that
-                security tools provide useful
-                information, but their results
-                need to be verified before making
-                conclusions about a system's security.
-            </p>
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-
-    <section id="skills">
-        <h2>Skills Demonstrated</h2>
-
-        <div class="card">
-            <span class="label">pfSense</span>
-            <span class="label">Nmap</span>
-            <span class="label">Kali Linux</span>
-            <span class="label">Network Reconnaissance</span>
-            <span class="label">Port Scanning</span>
-            <span class="label">Service Enumeration</span>
-            <span class="label">Firewall Configuration</span>
-            <span class="label">WAN Rules</span>
-            <span class="label">Traffic Filtering</span>
-            <span class="label">Network Security</span>
-            <span class="label">Security Testing</span>
-            <span class="label">Troubleshooting</span>
-            <span class="label">Technical Documentation</span>
-        </div>
-    </section>
-
-    <!-- RETURN -->
-
-    <section>
-        <h2>Explore My Portfolio</h2>
-
-        <p>
-            View my other cybersecurity coursework
-            and projects on my academic portfolio.
-        </p>
-
-        <a href="../index.html#projects" class="button">
-            View All Projects
-        </a>
-
-        <a href="../index.html" class="button button-secondary">
-            Return to Homepage
-        </a>
-    </section>
+</section>
+
+<section>
+    <h2>Skills and Tools</h2>
+
+    <span class="tag">Nmap Network Scanning</span>
+    <span class="tag">pfSense Firewall</span>
+    <span class="tag">Wireshark</span>
+    <span class="tag">Kali Linux</span>
+    <span class="tag">Network Reconnaissance</span>
+    <span class="tag">Firewall Rules</span>
+    <span class="tag">Port and Service Enumeration</span>
+    <span class="tag">Connectivity Testing</span>
+    <span class="tag">Security Analysis</span>
+    <span class="tag">Troubleshooting</span>
+</section>
+
+<section>
+    <h2>What I Learned</h2>
+
+    <p>
+        This project helped me understand how network reconnaissance and
+        firewall configuration work together in cybersecurity. I learned
+        how to use Nmap to identify hosts, ports, and services and how to
+        configure pfSense rules to control network traffic.
+    </p>
+
+    <p>
+        One of the most important lessons was that creating a firewall rule
+        does not guarantee that the intended traffic is being blocked.
+        Testing and reviewing the results are necessary to confirm whether
+        the security control is effective.
+    </p>
+
+    <p>
+        Although I was unable to fully restrict the traffic as intended,
+        the results gave me an opportunity to identify a configuration
+        problem and recognize the need for further troubleshooting.
+    </p>
+</section>
+
+<a class="button" href="../index.html">Return to Portfolio Homepage</a>
 
 </main>
 
 <footer>
-    <p>
-        Cybersecurity Academic Portfolio |
-        <a href="../index.html">Home</a>
-    </p>
-
-    <p style="margin-top: 10px;">
-        Cybersecurity Student | Old Dominion University
-    </p>
+    Cybersecurity Academic Portfolio | Old Dominion University
 </footer>
 
 </body>
 </html>
+
