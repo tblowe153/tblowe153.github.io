@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Python Sports Trivia | Tavon Blowe</title>
+    <title>Python Sports Trivia | Cybersecurity Portfolio</title>
 
     <style>
         * {
@@ -19,142 +18,216 @@
         }
 
         body {
-            background: #080d18;
-            color: #e2e8f0;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: Arial, sans-serif;
+            background: #0a192f;
+            color: #ccd6f6;
             line-height: 1.7;
         }
 
         header {
-            background: #0d1525;
-            border-bottom: 1px solid #1e293b;
+            background: #112240;
             padding: 20px 8%;
+            border-bottom: 1px solid #233554;
         }
 
-        header a {
-            color: #38bdf8;
-            font-weight: bold;
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: #64ffda;
+            font-size: 22px;
+        }
+
+        nav a {
+            color: #ccd6f6;
             text-decoration: none;
-            font-size: 20px;
+            margin-left: 20px;
+            font-size: 14px;
         }
 
-        .container {
-            max-width: 1000px;
-            width: 85%;
-            margin: auto;
+        nav a:hover {
+            color: #64ffda;
         }
 
         .hero {
-            padding: 80px 0;
-            background: radial-gradient(circle at top right,
-                #123052, #080d18 60%);
+            padding: 80px 8% 60px;
+            max-width: 1100px;
+            margin: auto;
         }
 
-        .tag {
-            color: #38bdf8;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 13px;
+        .hero p:first-child {
+            color: #64ffda;
+            font-size: 15px;
             margin-bottom: 15px;
         }
 
-        h1 {
+        .hero h1 {
             font-size: 42px;
-            line-height: 1.2;
-            color: white;
+            color: #e6f1ff;
             margin-bottom: 20px;
         }
 
-        h1 span {
-            color: #38bdf8;
+        .hero h1 span {
+            color: #64ffda;
         }
 
-        .hero p {
-            color: #a8b5ca;
+        .hero .intro {
             max-width: 750px;
             font-size: 17px;
+            color: #a8b2d1;
+        }
+
+        .project-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            border: 1px solid #64ffda;
+            border-radius: 5px;
+            color: #64ffda;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .project-button:hover {
+            background: #64ffda;
+            color: #0a192f;
         }
 
         section {
-            padding: 60px 0;
+            padding: 45px 8%;
+            max-width: 1100px;
+            margin: auto;
         }
 
-        .alternate {
-            background: #0d1525;
-        }
-
-        h2 {
-            color: #38bdf8;
-            font-size: 28px;
+        section h2 {
+            color: #e6f1ff;
+            font-size: 26px;
             margin-bottom: 25px;
         }
 
-        h3 {
-            color: white;
-            margin-bottom: 12px;
+        section h2 span {
+            color: #64ffda;
         }
 
-        p {
-            color: #a8b5ca;
-            margin-bottom: 18px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit,
-                minmax(230px, 1fr));
-            gap: 20px;
+        .section-text {
+            color: #a8b2d1;
+            max-width: 850px;
         }
 
         .card {
-            background: #111c30;
-            border: 1px solid #26364f;
+            background: #112240;
+            border: 1px solid #233554;
+            border-radius: 10px;
             padding: 25px;
-            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: #64ffda;
+            margin-bottom: 12px;
         }
 
         .card p {
-            font-size: 14px;
+            color: #a8b2d1;
+        }
+
+        .card ul {
+            padding-left: 22px;
+            color: #a8b2d1;
+        }
+
+        .card li {
+            margin-bottom: 8px;
         }
 
         .skills {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .skills span {
-            background: #111c30;
-            color: #38bdf8;
-            border: 1px solid #26364f;
-            border-radius: 5px;
+        .skill {
+            background: #112240;
+            border: 1px solid #64ffda;
+            color: #64ffda;
             padding: 8px 14px;
+            border-radius: 5px;
             font-size: 14px;
         }
 
-        .back {
-            display: inline-block;
-            color: #38bdf8;
-            text-decoration: none;
-            margin-top: 25px;
+        .screenshot-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
         }
 
-        .back:hover {
-            color: white;
+        .screenshot-card {
+            background: #112240;
+            border: 1px solid #233554;
+            border-radius: 10px;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        .screenshot-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid #334155;
+        }
+
+        .screenshot-card h3 {
+            color: #64ffda;
+            font-size: 17px;
+            margin-top: 15px;
+        }
+
+        .screenshot-card p {
+            color: #a8b2d1;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #64ffda;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
         }
 
         footer {
-            background: #0d1525;
-            border-top: 1px solid #1e293b;
-            padding: 25px;
             text-align: center;
-            color: #64748b;
-            font-size: 13px;
+            padding: 30px 8%;
+            background: #112240;
+            border-top: 1px solid #233554;
+            color: #8892b0;
+            font-size: 14px;
+            margin-top: 50px;
         }
 
         @media (max-width: 600px) {
-            h1 {
+            .hero h1 {
                 font-size: 32px;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 15px;
             }
         }
     </style>
@@ -163,229 +236,237 @@
 <body>
 
 <header>
-    <a href="../index.html">TB. Cybersecurity | Portfolio</a>
+    <nav>
+        <h2>Tavon's Cybersecurity Portfolio</h2>
+
+        <div>
+            <a href="../index.html">Home</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="../index.html#skills">Skills</a>
+            <a href="../index.html#contact">Contact</a>
+        </div>
+    </nav>
 </header>
 
 <div class="hero">
-    <div class="container">
+    <p>CYBERSECURITY ACADEMIC PROJECT</p>
 
-        <div class="tag">Programming & Cybersecurity Project</div>
+    <h1>Python <span>Sports Trivia</span> Application</h1>
 
-        <h1>
-            Python Sports Trivia<br>
-            <span>Client-Server Application</span>
-        </h1>
+    <p class="intro">
+        A Python client-server application developed as part of my
+        programming coursework. The project combines socket
+        communication, user authentication, a trivia game, and
+        application features such as a leaderboard and timed questions.
+    </p>
 
-        <p>
-            A Python-based multiplayer-style trivia application
-            developed using socket programming. The project
-            combines network communication, user authentication,
-            encryption, and interactive gameplay.
-        </p>
-
-        <a href="../index.html" class="back">
-            ← Back to Portfolio
-        </a>
-
-    </div>
+    <a href="#screenshots" class="project-button">
+        View Project Screenshots
+    </a>
 </div>
 
-<section>
-    <div class="container">
+<section id="overview">
+    <h2><span>01.</span> Project Overview</h2>
 
-        <h2>Project Overview</h2>
-
+    <div class="card">
         <p>
-            This project involved developing a Sports Trivia
-            application using a Python client-server architecture.
-            The client connects to a server to interact with the
-            application, create an account, log in, and participate
-            in trivia games.
+            The Sports Trivia project is a client-server application
+            built using Python. The client allows users to interact
+            with the application, create accounts, log in, and play
+            sports trivia. The server handles requests and supports
+            communication between the client and the application.
         </p>
 
-        <p>
-            The project provided hands-on experience with network
-            communication and application security. I implemented
-            features involving account authentication and encrypted
-            communication while integrating the different components
-            into a working application.
-        </p>
+        <br>
 
+        <p>
+            This project gave me practical experience with networking,
+            socket programming, authentication, and integrating
+            multiple features into a working application.
+        </p>
     </div>
 </section>
 
-<section class="alternate">
-    <div class="container">
+<section id="objectives">
+    <h2><span>02.</span> Project Objectives</h2>
 
-        <h2>Project Objectives</h2>
+    <div class="card">
+        <ul>
+            <li>Build a working Python client-server application.</li>
+            <li>Implement socket communication between client and server.</li>
+            <li>Create account registration and login functionality.</li>
+            <li>Develop a sports trivia game with difficulty options.</li>
+            <li>Implement timed gameplay and a leaderboard.</li>
+            <li>Practice encryption and user authentication concepts.</li>
+            <li>Test and troubleshoot the application during development.</li>
+        </ul>
+    </div>
+</section>
 
-        <div class="grid">
+<section id="tools">
+    <h2><span>03.</span> Tools and Technologies</h2>
 
-            <div class="card">
-                <h3>Network Communication</h3>
-                <p>
-                    Develop a client-server application using
-                    Python sockets to allow communication between
-                    separate client and server programs.
-                </p>
-            </div>
+    <div class="skills">
+        <div class="skill">Python</div>
+        <div class="skill">Python Sockets</div>
+        <div class="skill">Client-Server Architecture</div>
+        <div class="skill">IDLE</div>
+        <div class="skill">Authentication</div>
+        <div class="skill">Encryption Concepts</div>
+        <div class="skill">Debugging</div>
+        <div class="skill">Networking</div>
+    </div>
+</section>
 
-            <div class="card">
-                <h3>User Authentication</h3>
-                <p>
-                    Implement account creation and login
-                    functionality to authenticate users
-                    before accessing the trivia application.
-                </p>
-            </div>
+<section id="features">
+    <h2><span>04.</span> Application Features</h2>
 
-            <div class="card">
-                <h3>Encryption</h3>
-                <p>
-                    Implement an application-specific shift
-                    cipher to encode and decode communication
-                    between the client and server.
-                </p>
-            </div>
+    <div class="card">
+        <h3>User Accounts and Login</h3>
+        <p>
+            Users can create an account and log in to access the
+            application's features.
+        </p>
+    </div>
 
-            <div class="card">
-                <h3>Application Integration</h3>
-                <p>
-                    Integrate authentication, gameplay,
-                    difficulty levels, timers, and leaderboard
-                    functionality into one application.
-                </p>
-            </div>
+    <div class="card">
+        <h3>Sports Trivia Gameplay</h3>
+        <p>
+            The application provides trivia questions and allows
+            users to play through the game.
+        </p>
+    </div>
 
+    <div class="card">
+        <h3>Difficulty and Timers</h3>
+        <p>
+            The game includes difficulty options and timed gameplay,
+            adding additional functionality to the application.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Leaderboard</h3>
+        <p>
+            The leaderboard allows users to view game results
+            and scores.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Client-Server Communication</h3>
+        <p>
+            The application uses Python socket programming to
+            communicate between the client and server.
+        </p>
+    </div>
+</section>
+
+<section id="screenshots">
+    <h2><span>05.</span> Project Screenshots</h2>
+
+    <p class="section-text">
+        The following screenshots demonstrate different features
+        of my Sports Trivia application and show the program
+        running during testing.
+    </p>
+
+    <br>
+
+    <div class="screenshot-gallery">
+
+        <div class="screenshot-card">
+            <img src="../images/python-trivia/Main%20Menu.png"
+                 alt="Sports Trivia main menu">
+            <h3>Main Menu</h3>
+            <p>
+                The main menu provides access to the application's
+                account, login, gameplay, leaderboard, and exit options.
+            </p>
+        </div>
+
+        <div class="screenshot-card">
+            <img src="../images/python-trivia/Trivia%20Questions.png"
+                 alt="Sports Trivia questions">
+            <h3>Trivia Questions</h3>
+            <p>
+                Example of the trivia gameplay and question interface.
+            </p>
+        </div>
+
+        <div class="screenshot-card">
+            <img src="../images/python-trivia/Leaderboard.png"
+                 alt="Sports Trivia leaderboard">
+            <h3>Leaderboard</h3>
+            <p>
+                The leaderboard displays player scores and game results.
+            </p>
+        </div>
+
+        <div class="screenshot-card">
+            <img src="../images/python-trivia/Client%20%26%20Server.png"
+                 alt="Python Sports Trivia client and server">
+            <h3>Client and Server</h3>
+            <p>
+                Demonstration of the client-server components
+                running during application testing.
+            </p>
         </div>
 
     </div>
 </section>
 
-<section>
-    <div class="container">
+<section id="skills-learned">
+    <h2><span>06.</span> Skills Developed</h2>
 
-        <h2>Tools & Technologies</h2>
-
-        <div class="skills">
-            <span>Python</span>
-            <span>Socket Programming</span>
-            <span>TCP Communication</span>
-            <span>Client-Server Architecture</span>
-            <span>User Authentication</span>
-            <span>Encryption</span>
-            <span>Data Handling</span>
-            <span>IDLE</span>
-        </div>
-
+    <div class="card">
+        <ul>
+            <li>Python programming and application development</li>
+            <li>Socket programming and network communication</li>
+            <li>Understanding client-server architecture</li>
+            <li>Implementing account and login functionality</li>
+            <li>Debugging and troubleshooting program issues</li>
+            <li>Testing features and integrating application components</li>
+            <li>Applying encryption and authentication concepts</li>
+        </ul>
     </div>
 </section>
 
-<section class="alternate">
-    <div class="container">
+<section id="reflection">
+    <h2><span>07.</span> Project Reflection</h2>
 
-        <h2>My Contributions</h2>
-
+    <div class="card">
         <p>
-            I developed the Python client and server components
-            and worked on connecting them through socket
-            communication.
+            This project helped me improve my Python programming
+            skills and understand how client-server applications
+            communicate over a network. Building features such as
+            account creation, login, gameplay, timers, and the
+            leaderboard required me to work through different
+            programming challenges and test how the application
+            behaved.
         </p>
 
-        <p>
-            I implemented account creation and login functionality,
-            along with encryption and decryption logic for
-            application communication.
-        </p>
+        <br>
 
         <p>
-            I also integrated the trivia game features, including
-            difficulty selection, timers, and a leaderboard.
-            Throughout development, I tested the application
-            using separate Python IDLE sessions and worked
-            through issues involving network connections,
-            program integration, and timer functionality.
+            I also gained experience troubleshooting issues and
+            connecting multiple parts of a program together.
+            This project gave me a better understanding of how
+            networking and application development relate to
+            cybersecurity.
         </p>
-
     </div>
-</section>
 
-<section>
-    <div class="container">
-
-        <h2>Skills Demonstrated</h2>
-
-        <div class="grid">
-
-            <div class="card">
-                <h3>Programming</h3>
-                <p>
-                    Writing and debugging Python code,
-                    organizing application components,
-                    and implementing program functionality.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Networking</h3>
-                <p>
-                    Working with sockets, client-server
-                    communication, and network connections.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Application Security</h3>
-                <p>
-                    Implementing authentication and
-                    encryption concepts to improve
-                    application communication security.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Problem Solving</h3>
-                <p>
-                    Troubleshooting errors, testing
-                    functionality, and integrating
-                    multiple program components.
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<section class="alternate">
-    <div class="container">
-
-        <h2>Project Reflection</h2>
-
-        <p>
-            This project helped me better understand how
-            client-server applications communicate and how
-            networking concepts can be applied through programming.
-            It also gave me experience troubleshooting real
-            development issues while integrating security
-            features into an application.
-        </p>
-
-        <p>
-            One of the most valuable parts of the project
-            was getting the different components to work
-            together successfully. It strengthened my
-            programming, networking, and problem-solving
-            skills and gave me a practical foundation
-            for continuing to learn about cybersecurity.
-        </p>
-
-    </div>
+    <a class="back-link" href="../index.html#projects">
+        ← Back to My Portfolio
+    </a>
 </section>
 
 <footer>
-    <p>© 2026 Tavon Blowe | Cybersecurity Portfolio</p>
+    <p>Cybersecurity Academic Portfolio | Old Dominion University</p>
+    <p>Python Sports Trivia Application</p>
 </footer>
 
 </body>
 </html>
+
