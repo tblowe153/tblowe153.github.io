@@ -2,572 +2,519 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Tavon Blowe | Cybersecurity Portfolio</title>
+<title>Tavon Blowe | Cybersecurity Portfolio</title>
 
-    <meta name="description" content="Cybersecurity student portfolio showcasing academic projects, technical skills, and cybersecurity experience.">
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    line-height: 1.7;
+}
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #0b1120;
-            color: #e2e8f0;
-            line-height: 1.7;
-        }
+header {
+    background: #111c32;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #263650;
+}
 
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
+.logo {
+    color: #67e8f9;
+    font-size: 22px;
+    font-weight: bold;
+}
 
-        a:hover {
-            color: #7dd3fc;
-        }
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
 
-        header {
-            background-color: #111827;
-            border-bottom: 1px solid #1e293b;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+nav a:hover {
+    color: #67e8f9;
+}
 
-        .logo {
-            font-size: 22px;
-            font-weight: bold;
-            color: #38bdf8;
-        }
+.hero {
+    padding: 100px 8%;
+    background: linear-gradient(135deg, #0b1120, #14253e);
+}
 
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
+.hero h1 {
+    font-size: 48px;
+    color: #67e8f9;
+    margin-bottom: 15px;
+}
 
-        nav a {
-            color: #e2e8f0;
-            font-size: 14px;
-        }
+.hero h2 {
+    font-size: 25px;
+    color: #cbd5e1;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
 
-        nav a:hover {
-            color: #38bdf8;
-        }
+.hero p {
+    max-width: 700px;
+    color: #94a3b8;
+    font-size: 18px;
+}
 
-        .hero {
-            padding: 100px 8%;
-            text-align: center;
-            background: linear-gradient(135deg, #0b1120, #172554);
-        }
+.button {
+    display: inline-block;
+    background: #0891b2;
+    color: white;
+    padding: 12px 22px;
+    margin-top: 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
 
-        .hero h1 {
-            font-size: 48px;
-            color: #f8fafc;
-            margin-bottom: 15px;
-        }
+.button:hover {
+    background: #0e7490;
+    transform: translateY(-2px);
+}
 
-        .hero h1 span {
-            color: #38bdf8;
-        }
+section {
+    padding: 65px 8%;
+}
 
-        .hero h2 {
-            font-size: 23px;
-            font-weight: normal;
-            color: #94a3b8;
-            margin-bottom: 20px;
-        }
+section h2 {
+    font-size: 30px;
+    color: #67e8f9;
+    margin-bottom: 25px;
+}
 
-        .hero p {
-            max-width: 750px;
-            margin: 0 auto 30px;
-            color: #cbd5e1;
-        }
+section p {
+    color: #cbd5e1;
+    max-width: 850px;
+    margin-bottom: 15px;
+}
 
-        .button {
-            display: inline-block;
-            padding: 12px 25px;
-            margin: 8px;
-            background-color: #0284c7;
-            color: white;
-            border-radius: 6px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
+.about {
+    background: #0f192b;
+}
 
-        .button:hover {
-            background-color: #0369a1;
-            color: white;
-            transform: translateY(-2px);
-        }
+.education-card,
+.project-card,
+.skill-card {
+    background: #111c32;
+    border: 1px solid #263650;
+    border-radius: 12px;
+    padding: 25px;
+}
 
-        .button-outline {
-            background: transparent;
-            border: 1px solid #38bdf8;
-            color: #38bdf8;
-        }
+.education-card {
+    max-width: 800px;
+}
 
-        .button-outline:hover {
-            background-color: #0c4a6e;
-        }
+.education-card h3 {
+    color: #bae6fd;
+    margin-bottom: 10px;
+}
 
-        section {
-            padding: 70px 8%;
-        }
+.gpa {
+    color: #67e8f9;
+    font-weight: bold;
+    margin-top: 10px;
+}
 
-        section h2 {
-            font-size: 30px;
-            color: #38bdf8;
-            margin-bottom: 25px;
-            text-align: center;
-        }
+.projects {
+    background: #0b1120;
+}
 
-        section p {
-            color: #cbd5e1;
-        }
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 25px;
+}
 
-        .about-content {
-            max-width: 850px;
-            margin: auto;
-            text-align: center;
-        }
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
 
-        .education-card,
-        .project-card,
-        .skill-card {
-            background-color: #111827;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 25px;
-        }
+.project-card h3 {
+    color: #bae6fd;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
 
-        .education-card {
-            max-width: 850px;
-            margin: auto;
-        }
+.project-card p {
+    color: #94a3b8;
+    flex-grow: 1;
+}
 
-        .education-card h3,
-        .project-card h3,
-        .skill-card h3 {
-            color: #f1f5f9;
-            margin-bottom: 12px;
-        }
+.project-card .button {
+    align-self: flex-start;
+}
 
-        .education-card p {
-            margin-bottom: 8px;
-        }
+.project-tags {
+    margin-top: 15px;
+}
 
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 25px;
-        }
+.tag {
+    display: inline-block;
+    background: #164e63;
+    color: #a5f3fc;
+    font-size: 12px;
+    padding: 5px 10px;
+    margin: 3px;
+    border-radius: 20px;
+}
 
-        .project-card {
-            display: flex;
-            flex-direction: column;
-            transition: 0.2s;
-        }
+.skills {
+    background: #0f192b;
+}
 
-        .project-card:hover {
-            border-color: #38bdf8;
-            transform: translateY(-4px);
-        }
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
 
-        .project-card p {
-            margin-bottom: 15px;
-        }
+.skill-card h3 {
+    color: #bae6fd;
+    margin-bottom: 12px;
+}
 
-        .project-card ul {
-            padding-left: 20px;
-            margin-bottom: 20px;
-            color: #cbd5e1;
-        }
+.skill-card p {
+    font-size: 15px;
+}
 
-        .project-link {
-            display: inline-block;
-            margin-top: auto;
-            padding-top: 10px;
-            font-weight: bold;
-            color: #38bdf8;
-        }
+.resume {
+    background: #0b1120;
+}
 
-        .project-status {
-            display: inline-block;
-            color: #94a3b8;
-            font-size: 13px;
-            margin-bottom: 12px;
-        }
+.contact {
+    background: #0f192b;
+}
 
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
+.contact a {
+    color: #67e8f9;
+    text-decoration: none;
+}
 
-        .skill-card ul {
-            padding-left: 20px;
-            color: #cbd5e1;
-        }
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    background: #111c32;
+    border-top: 1px solid #263650;
+}
 
-        .resume-content,
-        .contact-content {
-            text-align: center;
-            max-width: 800px;
-            margin: auto;
-        }
+@media (max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
 
-        .contact-content p {
-            margin-bottom: 12px;
-        }
+    nav a {
+        display: inline-block;
+        margin: 5px 8px;
+    }
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            background-color: #111827;
-            border-top: 1px solid #1e293b;
-            color: #94a3b8;
-            font-size: 14px;
-        }
+    .hero {
+        padding: 65px 8%;
+    }
 
-        @media (max-width: 700px) {
-            header {
-                flex-direction: column;
-                text-align: center;
-            }
+    .hero h1 {
+        font-size: 35px;
+    }
 
-            nav {
-                justify-content: center;
-            }
-
-            .hero {
-                padding: 70px 6%;
-            }
-
-            .hero h1 {
-                font-size: 34px;
-            }
-
-            .hero h2 {
-                font-size: 19px;
-            }
-
-            section {
-                padding: 50px 6%;
-            }
-        }
-    </style>
+    .hero h2 {
+        font-size: 21px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <header>
-        <div class="logo">Tavon Blowe</div>
+<header>
+    <div class="logo">Tavon Blowe</div>
 
-        <nav>
-            <a href="#about">About Me</a>
-            <a href="#education">Education</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#resume">Resume</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+    <nav>
+        <a href="#about">About Me</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
 
-    <!-- Homepage Introduction -->
-    <section class="hero">
-        <h1>Hello, I'm <span>Tavon Blowe</span></h1>
+<!-- HERO -->
 
-        <h2>Cybersecurity Student | Aspiring Cybersecurity Professional</h2>
+<div class="hero">
+    <h1>Tavon Blowe</h1>
+
+    <h2>Cybersecurity Student | Old Dominion University</h2>
+
+    <p>
+        I am a cybersecurity student interested in network security,
+        cybersecurity operations, and risk management. I enjoy gaining
+        hands-on experience through technical labs and projects while
+        continuing to develop my skills in the cybersecurity field.
+    </p>
+
+    <a href="#projects" class="button">Explore My Projects</a>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+    <h2>About Me</h2>
+
+    <p>
+        I am currently pursuing a bachelor's degree in Cybersecurity
+        at Old Dominion University. My academic experience has given
+        me opportunities to work with networking, security tools,
+        system administration, and cybersecurity concepts.
+    </p>
+
+    <p>
+        Through coursework and personal projects, I have gained
+        experience with tools such as Nmap, Wireshark, pfSense,
+        Kali Linux, and Python.
+    </p>
+
+    <p>
+        I am continuing to build my technical knowledge and looking
+        for opportunities to apply what I have learned in a professional
+        cybersecurity environment.
+    </p>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+    <h2>Education</h2>
+
+    <div class="education-card">
+        <h3>Old Dominion University</h3>
+
+        <p><strong>Bachelor's Degree in Cybersecurity</strong></p>
 
         <p>
-            Welcome to my cybersecurity portfolio. I am a cybersecurity student
-            at Old Dominion University developing my technical skills through
-            coursework, hands-on labs, and independent projects. This website
-            highlights my academic background, cybersecurity projects, and
-            continued learning in the field.
+            Relevant coursework includes cybersecurity techniques
+            and operations, network security, cybersecurity policy,
+            system administration, and risk management.
         </p>
 
-        <a href="#projects" class="button">Explore My Projects</a>
+        <p class="gpa">GPA: 3.7</p>
+    </div>
+</section>
 
-        <a href="#resume" class="button button-outline">View My Resume</a>
-    </section>
+<!-- PROJECTS -->
 
-    <!-- About Me -->
-    <section id="about">
-        <h2>About Me</h2>
+<section class="projects" id="projects">
+    <h2>Cybersecurity Projects</h2>
 
-        <div class="about-content">
-            <p>
-                I am a Cybersecurity major at Old Dominion University with an
-                interest in network security, security operations, and
-                cybersecurity risk management.
-            </p>
+    <p>
+        These projects demonstrate my hands-on experience with
+        cybersecurity tools, network analysis, firewall configuration,
+        and secure application development.
+    </p>
 
-            <p>
-                Through my academic coursework, I have worked with networking
-                tools, packet analysis, firewall configuration, Linux
-                environments, and Python programming. I enjoy learning how
-                systems communicate, identifying security weaknesses, and
-                understanding how different security controls help protect
-                networks and information.
-            </p>
+    <div class="project-grid">
+
+        <!-- PYTHON PROJECT -->
+
+        <div class="project-card">
+            <h3>Python Client-Server Application</h3>
 
             <p>
-                My goal is to continue building practical cybersecurity
-                experience, strengthen my technical knowledge, and apply what
-                I learn to real-world security challenges.
-            </p>
-        </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education">
-        <h2>Education</h2>
-
-        <div class="education-card">
-            <h3>Old Dominion University</h3>
-            <p><strong>Degree:</strong> Bachelor of Science in Cybersecurity</p>
-            <p><strong>Focus:</strong> Cybersecurity, Network Security, and Information Assurance</p>
-
-            <br>
-
-            <h3>Laurel Ridge Community College</h3>
-            <p><strong>Degree:</strong> Associate Degree</p>
-            <p><strong>GPA:</strong> 3.7</p>
-        </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects">
-        <h2>Cybersecurity Academic Portfolio</h2>
-
-        <div class="project-grid">
-
-            <!-- Python Project -->
-            <div class="project-card">
-                <h3>Python Sports Trivia Client-Server Application</h3>
-
-                <span class="project-status">Completed Academic Project</span>
-
-                <p>
-                    A Python-based trivia application developed using socket
-                    programming. The project explores client-server
-                    communication, user accounts, authentication, encryption
-                    concepts, and interactive trivia gameplay.
-                </p>
-
-                <ul>
-                    <li>Python socket programming</li>
-                    <li>Client-server communication</li>
-                    <li>User account creation and login</li>
-                    <li>Encryption and authentication concepts</li>
-                    <li>Trivia gameplay and leaderboard features</li>
-                </ul>
-
-                <a href="projects/python-trivia.html" class="project-link">
-                    View Project →
-                </a>
-            </div>
-
-            <!-- Wireshark Project -->
-            <div class="project-card">
-                <h3>Wireshark Network Traffic Analysis</h3>
-
-                <span class="project-status">Completed Academic Lab</span>
-
-                <p>
-                    A network traffic analysis project using Wireshark to
-                    examine captured packets and understand network
-                    communication, protocol behavior, and potential security
-                    risks.
-                </p>
-
-                <ul>
-                    <li>Packet capture and traffic inspection</li>
-                    <li>ICMP communication analysis</li>
-                    <li>DNS request and response analysis</li>
-                    <li>FTP traffic and plaintext credential risks</li>
-                    <li>Security recommendations</li>
-                </ul>
-
-                <a href="projects/wireshark.html" class="project-link">
-                    View Project →
-                </a>
-            </div>
-
-            <!-- pfSense Project -->
-            <div class="project-card">
-                <h3>pfSense Firewall Configuration</h3>
-
-                <span class="project-status">Academic Lab</span>
-
-                <p>
-                    A hands-on networking lab involving firewall rules,
-                    traffic filtering, and network communication testing
-                    within a virtual lab environment.
-                </p>
-
-                <ul>
-                    <li>Firewall rule configuration</li>
-                    <li>Network traffic filtering</li>
-                    <li>ICMP and FTP traffic testing</li>
-                    <li>Access control concepts</li>
-                </ul>
-
-                <span class="project-link">
-                    Project Page Coming Soon
-                </span>
-            </div>
-
-            <!-- GRC Project -->
-            <div class="project-card">
-                <h3>Hospital Cybersecurity Risk Assessment</h3>
-
-                <span class="project-status">Portfolio Project In Progress</span>
-
-                <p>
-                    A Governance, Risk, and Compliance project focused on
-                    evaluating cybersecurity risks within a medium-sized
-                    hospital and identifying ways to improve its security
-                    posture.
-                </p>
-
-                <ul>
-                    <li>Risk identification and assessment</li>
-                    <li>Healthcare information security</li>
-                    <li>Security controls and recommendations</li>
-                    <li>Governance and compliance concepts</li>
-                </ul>
-
-                <span class="project-link">
-                    Project Page Coming Soon
-                </span>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills">
-        <h2>Technical Skills</h2>
-
-        <div class="skills-grid">
-
-            <div class="skill-card">
-                <h3>Networking</h3>
-                <ul>
-                    <li>TCP/IP fundamentals</li>
-                    <li>Client-server communication</li>
-                    <li>Network traffic analysis</li>
-                    <li>DNS and ICMP concepts</li>
-                </ul>
-            </div>
-
-            <div class="skill-card">
-                <h3>Cybersecurity Tools</h3>
-                <ul>
-                    <li>Wireshark</li>
-                    <li>pfSense</li>
-                    <li>Kali Linux</li>
-                    <li>Virtual lab environments</li>
-                </ul>
-            </div>
-
-            <div class="skill-card">
-                <h3>Programming and Systems</h3>
-                <ul>
-                    <li>Python fundamentals</li>
-                    <li>Socket programming</li>
-                    <li>Linux command line</li>
-                    <li>Windows environments</li>
-                </ul>
-            </div>
-
-            <div class="skill-card">
-                <h3>Cybersecurity Concepts</h3>
-                <ul>
-                    <li>Authentication</li>
-                    <li>Encryption concepts</li>
-                    <li>Firewall rules and access control</li>
-                    <li>Risk assessment</li>
-                    <li>Security recommendations</li>
-                </ul>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Resume -->
-    <section id="resume">
-        <h2>Resume</h2>
-
-        <div class="resume-content">
-            <p>
-                Interested in learning more about my education, technical
-                background, and professional goals? View my resume below.
+                Developed a Python-based Sports Trivia application
+                using client-server socket communication. Implemented
+                user authentication, encryption, and game functionality.
             </p>
 
-            <!-- Replace resume.pdf with your actual uploaded resume filename -->
-            <a href="resume.pdf" class="button" target="_blank">
-                View Resume
+            <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Sockets</span>
+                <span class="tag">Encryption</span>
+                <span class="tag">Authentication</span>
+            </div>
+
+            <a href="projects/python-trivia.html" class="button">
+                View Project
             </a>
         </div>
-    </section>
 
-    <!-- Contact -->
-    <section id="contact">
-        <h2>Contact</h2>
+        <!-- WIRESHARK PROJECT -->
 
-        <div class="contact-content">
+        <div class="project-card">
+            <h3>Wireshark Traffic Analysis</h3>
+
             <p>
-                I am interested in cybersecurity internships, professional
-                development opportunities, and connecting with others in
-                the cybersecurity field.
+                Analyzed network traffic using Wireshark to examine
+                ICMP, DNS, and FTP communications. Investigated packet
+                behavior, protocol details, and security concerns
+                associated with network traffic.
             </p>
 
-            <!-- Replace with your actual email address -->
-            <p>
-                <strong>Email:</strong>
-                <a href="mailto:YOUR_EMAIL@example.com">
-                    YOUR_EMAIL@example.com
-                </a>
-            </p>
+            <div class="project-tags">
+                <span class="tag">Wireshark</span>
+                <span class="tag">Network Analysis</span>
+                <span class="tag">DNS</span>
+                <span class="tag">ICMP</span>
+            </div>
+
+            <a href="projects/wireshark.html" class="button">
+                View Project
+            </a>
+        </div>
+
+        <!-- PFSENSE PROJECT -->
+
+        <div class="project-card">
+            <h3>Sword vs. Shield: pfSense Firewall Project</h3>
 
             <p>
-                <strong>GitHub:</strong>
-                <a href="https://github.com/tblowe153" target="_blank">
-                    github.com/tblowe153
-                </a>
+                Used Nmap to identify network hosts, open ports,
+                services, and potential security concerns. Configured
+                pfSense firewall rules and tested traffic filtering
+                between external and internal network systems.
             </p>
 
+            <div class="project-tags">
+                <span class="tag">pfSense</span>
+                <span class="tag">Nmap</span>
+                <span class="tag">Kali Linux</span>
+                <span class="tag">Firewall Testing</span>
+            </div>
+
+            <a href="projects/pfsense.html" class="button">
+                View Project
+            </a>
+        </div>
+
+        <!-- GRC PROJECT -->
+
+        <div class="project-card">
+            <h3>Hospital Cybersecurity Risk Assessment</h3>
+
             <p>
-                <strong>LinkedIn:</strong>
-                <a href="YOUR_LINKEDIN_URL" target="_blank">
-                    View My LinkedIn
-                </a>
+                Developing a governance, risk, and compliance project
+                focused on identifying cybersecurity risks in a
+                medium-sized hospital environment and recommending
+                security controls to help protect sensitive information.
+            </p>
+
+            <div class="project-tags">
+                <span class="tag">GRC</span>
+                <span class="tag">Risk Assessment</span>
+                <span class="tag">Healthcare Security</span>
+            </div>
+
+            <p>
+                <strong>Project in Progress</strong>
             </p>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 Tavon Blowe | Cybersecurity Academic Portfolio</p>
-    </footer>
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section class="skills" id="skills">
+    <h2>Technical Skills</h2>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">
+            <h3>Cybersecurity Tools</h3>
+            <p>
+                Nmap, Wireshark, pfSense, Kali Linux,
+                vulnerability assessment concepts
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Networking</h3>
+            <p>
+                TCP/IP, DNS, ICMP, FTP, network scanning,
+                packet analysis, firewall configuration
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Programming</h3>
+            <p>
+                Python, socket programming, encryption concepts,
+                client-server applications
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Security Concepts</h3>
+            <p>
+                Authentication, access control, risk assessment,
+                security policies, network defense
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- RESUME -->
+
+<section class="resume" id="resume">
+    <h2>Resume</h2>
+
+    <p>
+        View or download my resume to learn more about my education,
+        technical background, and cybersecurity experience.
+    </p>
+
+    <a href="resume.pdf" class="button" target="_blank">
+        View Resume
+    </a>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <h2>Contact</h2>
+
+    <p>
+        I am interested in cybersecurity internship opportunities
+        and professional experiences that will help me continue
+        developing my technical skills.
+    </p>
+
+    <p>
+        GitHub:
+        <a href="https://github.com/tblowe153" target="_blank">
+            github.com/tblowe153
+        </a>
+    </p>
+</section>
+
+<footer>
+    <p>Cybersecurity Academic Portfolio | Old Dominion University</p>
+    <p>© 2026 Tavon Blowe</p>
+</footer>
 
 </body>
 </html>
+
 
 
 
