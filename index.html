@@ -119,13 +119,21 @@ section p {
     padding: 25px;
 }
 
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 950px;
+}
+
 .education-card {
-    max-width: 800px;
+    width: 100%;
 }
 
 .education-card h3 {
     color: #bae6fd;
     margin-bottom: 10px;
+    font-size: 21px;
 }
 
 .gpa {
@@ -306,18 +314,40 @@ footer {
 <section id="education">
     <h2>Education</h2>
 
-    <div class="education-card">
-        <h3>Old Dominion University</h3>
+    <div class="education-grid">
 
-        <p><strong>Bachelor's Degree in Cybersecurity</strong></p>
+        <!-- OLD DOMINION UNIVERSITY -->
 
-        <p>
-            Relevant coursework includes cybersecurity techniques
-            and operations, network security, cybersecurity policy,
-            system administration, and risk management.
-        </p>
+        <div class="education-card">
+            <h3>Old Dominion University</h3>
 
-        <p class="gpa">GPA: 3.7</p>
+            <p><strong>Bachelor's Degree in Cybersecurity</strong></p>
+
+            <p>
+                Currently pursuing a bachelor's degree with coursework
+                in cybersecurity operations, network security,
+                cybersecurity policy, system administration,
+                and risk management.
+            </p>
+
+            <p class="gpa">GPA: 3.7</p>
+        </div>
+
+        <!-- LAUREL RIDGE COMMUNITY COLLEGE -->
+
+        <div class="education-card">
+            <h3>Laurel Ridge Community College</h3>
+
+            <p><strong>Associate Degree</strong></p>
+
+            <p>
+                Completed an associate degree before continuing
+                my education at Old Dominion University.
+            </p>
+
+            <p class="gpa">GPA: 3.7</p>
+        </div>
+
     </div>
 </section>
 
