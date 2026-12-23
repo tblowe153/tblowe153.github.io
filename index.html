@@ -4,17 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Tavon Blowe | Cybersecurity Portfolio</title>
 
 <style>
 :root {
-    --bg: #050b18;
-    --card: rgba(13, 27, 49, 0.88);
     --cyan: #00e5ff;
     --blue: #1677ff;
+    --background: #030916;
+    --card: rgba(10, 25, 48, 0.94);
     --text: #e8f4ff;
-    --muted: #a5b6cc;
+    --muted: #a9bbd0;
 }
 
 * {
@@ -26,7 +25,7 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: var(--bg);
+    background: var(--background);
     color: var(--text);
     line-height: 1.7;
     overflow-x: hidden;
@@ -40,9 +39,9 @@ body::before {
     inset: 0;
     z-index: -2;
     background:
-        radial-gradient(ellipse at 15% 20%, rgba(0, 180, 255, .17), transparent 40%),
-        radial-gradient(ellipse at 85% 70%, rgba(0, 80, 255, .18), transparent 40%),
-        linear-gradient(135deg, #030712, #07172d, #020817);
+        radial-gradient(circle at 15% 20%, #004c7955, transparent 35%),
+        radial-gradient(circle at 85% 75%, #002f9955, transparent 40%),
+        linear-gradient(135deg, #020713, #071a32, #020713);
 }
 
 body::after {
@@ -52,10 +51,9 @@ body::after {
     z-index: -1;
     pointer-events: none;
     background-image:
-        linear-gradient(rgba(0, 229, 255, .055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 229, 255, .055) 1px, transparent 1px);
+        linear-gradient(#00e5ff12 1px, transparent 1px),
+        linear-gradient(90deg, #00e5ff12 1px, transparent 1px);
     background-size: 45px 45px;
-    mask-image: linear-gradient(to bottom, black, transparent 90%);
     animation: gridMove 20s linear infinite;
 }
 
@@ -64,13 +62,15 @@ body::after {
     to { background-position: 45px 45px; }
 }
 
+/* NAVIGATION */
+
 header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(3, 10, 24, .92);
+    background: rgba(2, 9, 22, .95);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(0, 229, 255, .25);
+    border-bottom: 1px solid #00e5ff44;
 }
 
 nav {
@@ -80,21 +80,21 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
     flex-wrap: wrap;
+    gap: 15px;
 }
 
 .logo {
     color: var(--cyan);
     font-size: 21px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
 nav ul {
     display: flex;
     list-style: none;
-    gap: 22px;
+    gap: 20px;
     flex-wrap: wrap;
 }
 
@@ -109,63 +109,12 @@ nav a:hover {
     color: var(--cyan);
 }
 
+/* GENERAL SECTIONS */
+
 .container {
     max-width: 1100px;
     margin: auto;
     padding: 75px 25px;
-}
-
-.hero {
-    min-height: 570px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 100px 20px;
-}
-
-.hero-label {
-    color: var(--cyan);
-    letter-spacing: 4px;
-    font-size: 13px;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(38px, 7vw, 68px);
-    line-height: 1.15;
-    margin-bottom: 20px;
-}
-
-.hero h1 span {
-    color: var(--cyan);
-    text-shadow: 0 0 25px rgba(0, 229, 255, .5);
-}
-
-.hero p {
-    max-width: 650px;
-    color: var(--muted);
-    font-size: 18px;
-    margin-bottom: 30px;
-}
-
-.button {
-    display: inline-block;
-    padding: 12px 24px;
-    margin: 7px;
-    border: 1px solid var(--cyan);
-    border-radius: 6px;
-    color: var(--cyan);
-    text-decoration: none;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.button:hover {
-    background: var(--cyan);
-    color: #04101e;
-    box-shadow: 0 0 22px rgba(0, 229, 255, .4);
 }
 
 .section-title {
@@ -178,74 +127,147 @@ nav a:hover {
 
 .section-text {
     color: var(--muted);
-    font-size: 16px;
     max-width: 900px;
 }
 
+/* HERO SECTION */
+
+.hero {
+    min-height: 570px;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-label {
+    color: var(--cyan);
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 68px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+    text-shadow: 0 0 25px #00e5ff77;
+}
+
+.hero p {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* BUTTONS */
+
+.button {
+    display: inline-block;
+    padding: 12px 23px;
+    margin: 7px;
+    border: 1px solid var(--cyan);
+    border-radius: 6px;
+    color: var(--cyan);
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.button:hover {
+    background: var(--cyan);
+    color: #03101d;
+    box-shadow: 0 0 20px #00e5ff66;
+}
+
+/* CARDS */
+
 .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
     gap: 22px;
 }
 
 .card {
     background: var(--card);
-    border: 1px solid rgba(0, 229, 255, .2);
+    border: 1px solid #00e5ff33;
     border-radius: 12px;
     padding: 25px;
     transition: .3s;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, .2);
+    box-shadow: 0 8px 25px #0005;
 }
 
 .card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
     border-color: var(--cyan);
-    box-shadow: 0 0 25px rgba(0, 229, 255, .13);
+    box-shadow: 0 0 22px #00e5ff22;
 }
 
 .card h3 {
     color: var(--cyan);
-    margin-bottom: 12px;
     font-size: 20px;
+    margin-bottom: 12px;
 }
 
-.card p, .card li {
+.card p {
     color: var(--muted);
     font-size: 14px;
 }
 
-.card ul {
-    padding-left: 20px;
+.gpa {
+    color: var(--cyan) !important;
+    font-weight: bold;
+    font-size: 17px !important;
+    margin-top: 8px;
 }
+
+/* PROJECT TAGS */
 
 .tag {
     display: inline-block;
-    border: 1px solid rgba(0, 229, 255, .35);
+    border: 1px solid #00e5ff55;
     color: var(--cyan);
     padding: 4px 10px;
     border-radius: 20px;
     font-size: 12px;
-    margin: 12px 5px 0 0;
+    margin: 12px 4px 0 0;
 }
+
+/* PROJECT VIEW BUTTONS */
 
 .project-link {
     display: inline-block;
-    margin-top: 18px;
+    margin-top: 20px;
+    padding: 9px 17px;
+    border: 1px solid var(--cyan);
+    border-radius: 5px;
     color: var(--cyan);
     text-decoration: none;
+    font-size: 14px;
     font-weight: bold;
+    transition: .3s;
 }
 
 .project-link:hover {
-    text-decoration: underline;
+    background: var(--cyan);
+    color: #03101d;
 }
 
-.gpa {
-    color: var(--cyan) !important;
-    font-size: 18px !important;
-    font-weight: bold;
-    margin-top: 8px;
+.coming-soon {
+    display: inline-block;
+    margin-top: 18px;
+    color: #91a7bd;
+    font-size: 13px;
 }
+
+/* SKILLS */
 
 .skills {
     display: flex;
@@ -254,18 +276,19 @@ nav a:hover {
 }
 
 .skill {
-    background: rgba(0, 229, 255, .08);
-    border: 1px solid rgba(0, 229, 255, .3);
     padding: 10px 16px;
+    border: 1px solid #00e5ff44;
+    background: #00e5ff0c;
     border-radius: 6px;
-    color: var(--text);
     font-size: 14px;
 }
 
+/* FOOTER */
+
 footer {
-    border-top: 1px solid rgba(0, 229, 255, .2);
     text-align: center;
-    padding: 30px 15px;
+    padding: 30px;
+    border-top: 1px solid #00e5ff33;
     color: var(--muted);
     font-size: 13px;
 }
@@ -273,6 +296,8 @@ footer {
 footer span {
     color: var(--cyan);
 }
+
+/* MOBILE */
 
 @media (max-width: 650px) {
     nav {
@@ -284,12 +309,12 @@ footer span {
         gap: 13px;
     }
 
-    .hero {
-        min-height: 480px;
-    }
-
     .container {
         padding: 55px 20px;
+    }
+
+    .hero {
+        min-height: 480px;
     }
 }
 </style>
@@ -300,6 +325,7 @@ footer span {
 <header>
 <nav>
     <div class="logo">TB. CYBERSECURITY</div>
+
     <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#education">Education</a></li>
@@ -320,7 +346,7 @@ footer span {
 
     <p>
         Cybersecurity student at Old Dominion University
-        with an interest in Governance, Risk, and Compliance,
+        interested in Governance, Risk, and Compliance (GRC),
         information security, and protecting organizations
         from cyber threats.
     </p>
@@ -331,7 +357,7 @@ footer span {
     </div>
 </section>
 
-<!-- ABOUT -->
+<!-- ABOUT ME -->
 
 <section class="container" id="about">
     <h2 class="section-title">About Me</h2>
@@ -397,69 +423,103 @@ footer span {
 
     <div class="card-grid">
 
+        <!-- PYTHON PROJECT -->
+
         <div class="card">
             <h3>Python Client-Server Application</h3>
+
             <p>
                 Developed a Sports Trivia application using Python
                 socket programming. Implemented client-server
                 communication, encryption, user authentication,
                 difficulty levels, timers, and a leaderboard.
             </p>
+
             <span class="tag">Python</span>
             <span class="tag">Networking</span>
             <span class="tag">Encryption</span>
+
+            <br>
+
             <a class="project-link"
                href="projects/python-trivia.html">
                View Project →
             </a>
         </div>
 
+        <!-- WIRESHARK PROJECT -->
+
         <div class="card">
             <h3>Wireshark Network Traffic Analysis</h3>
+
             <p>
-                Used Wireshark to capture and analyze network
-                traffic, including ICMP, DNS, and FTP.
-                Examined packet details and explored security
-                risks associated with unencrypted communication.
+                Captured and analyzed network traffic using
+                Wireshark. Examined ICMP, DNS, and FTP traffic
+                to understand network communication, packet
+                analysis, and potential security concerns.
             </p>
+
             <span class="tag">Wireshark</span>
-            <span class="tag">Network Analysis</span>
-            <span class="tag">FTP</span>
+            <span class="tag">Packet Analysis</span>
+            <span class="tag">Networking</span>
+
+            <br>
+
             <a class="project-link"
-               href="https://github.com/tblowe153/tblowe153.github.io/tree/main/images/wireshark">
-               View Screenshots →
+               href="projects/wireshark.html">
+               View Project →
             </a>
         </div>
 
+        <!-- PFSENSE SWORD VS SHIELD PROJECT -->
+
         <div class="card">
-            <h3>pfSense Firewall Security</h3>
+            <h3>Sword vs. Shield: pfSense Firewall Project</h3>
+
             <p>
-                Configured and tested firewall rules in a virtual
-                network environment. Used scanning and connectivity
-                testing to examine network security and traffic
-                filtering.
+                Completed a hands-on firewall security project
+                using pfSense in a virtual network environment.
+                Configured and tested firewall rules, performed
+                Nmap scans, analyzed network traffic, and examined
+                network access and traffic filtering.
+
             </p>
+
             <span class="tag">pfSense</span>
-            <span class="tag">Firewall</span>
             <span class="tag">Nmap</span>
+            <span class="tag">Wireshark</span>
+            <span class="tag">Firewall Security</span>
+
+            <br>
+
             <a class="project-link"
-               href="https://github.com/tblowe153/tblowe153.github.io">
-               View Repository →
+               href="projects/pfsense.html">
+               View Project →
             </a>
         </div>
+
+        <!-- HOSPITAL GRC PROJECT -->
 
         <div class="card">
             <h3>Hospital Cybersecurity Risk Assessment</h3>
+
             <p>
                 Developing a cybersecurity risk assessment for
                 a medium-sized hospital. The project focuses on
-                identifying potential threats, evaluating risks,
-                and recommending security controls to improve
+                identifying threats, evaluating risks, and
+                recommending security controls to improve
                 organizational security.
             </p>
+
             <span class="tag">GRC</span>
             <span class="tag">Risk Assessment</span>
             <span class="tag">Healthcare</span>
+
+            <br>
+
+            <span class="coming-soon">
+                Project in progress.
+            </span>
         </div>
 
     </div>
@@ -480,7 +540,6 @@ footer span {
         <span class="skill">Networking</span>
         <span class="skill">Packet Analysis</span>
         <span class="skill">Firewall Configuration</span>
-        <span class="skill">Client-Server Programming</span>
         <span class="skill">Encryption</span>
         <span class="skill">User Authentication</span>
         <span class="skill">Governance, Risk & Compliance</span>
@@ -497,10 +556,11 @@ footer span {
 
     <div class="card">
         <h3>My Resume</h3>
+
         <p>
-            View or download my resume to learn more about
-            my education, technical skills, projects, and
-            cybersecurity experience.
+            View my resume to learn more about my education,
+            technical skills, cybersecurity projects, and
+            professional experience.
         </p>
 
         <a class="button" href="resume.pdf" target="_blank">
@@ -516,6 +576,7 @@ footer span {
 
     <div class="card">
         <h3>Let's Connect</h3>
+
         <p>
             I am interested in cybersecurity internships,
             professional development opportunities, and
@@ -543,6 +604,7 @@ footer span {
 
 </body>
 </html>
+
 
 
 
