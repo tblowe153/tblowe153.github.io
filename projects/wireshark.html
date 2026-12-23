@@ -4,7 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Wireshark Traffic Analysis | Cybersecurity Portfolio</title>
+
+    <meta name="description" content="Cybersecurity portfolio project demonstrating Wireshark packet analysis, ICMP, DNS, FTP traffic inspection, and network security findings.">
 
     <style>
         * {
@@ -42,6 +45,7 @@
             color: #e2e8f0;
             text-decoration: none;
             margin-left: 18px;
+            font-size: 14px;
         }
 
         nav a:hover {
@@ -61,7 +65,7 @@
         }
 
         .hero {
-            padding: 85px 0 60px;
+            padding: 90px 0 70px;
         }
 
         .tag {
@@ -73,51 +77,52 @@
         }
 
         h1 {
-            font-size: 42px;
+            font-size: 44px;
             line-height: 1.2;
-            margin: 15px 0;
+            margin: 18px 0;
             color: #f8fafc;
         }
 
         h2 {
             color: #38bdf8;
-            margin-bottom: 20px;
-            font-size: 27px;
+            margin-bottom: 22px;
+            font-size: 28px;
         }
 
         h3 {
             color: #f8fafc;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            font-size: 19px;
         }
 
         p {
-            margin-bottom: 15px;
+            margin-bottom: 16px;
             color: #cbd5e1;
         }
 
         section {
-            padding: 45px 0;
+            padding: 50px 0;
             border-top: 1px solid #1e293b;
         }
 
         .subtitle {
             font-size: 18px;
             color: #94a3b8;
-            max-width: 750px;
+            max-width: 780px;
         }
 
         .card {
             background: #0f172a;
             border: 1px solid #1e293b;
             border-radius: 12px;
-            padding: 25px;
+            padding: 26px;
             margin-bottom: 20px;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
         }
 
         ul {
@@ -126,23 +131,50 @@
         }
 
         li {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .label {
             display: inline-block;
             background: #082f49;
             color: #7dd3fc;
-            padding: 6px 12px;
+            padding: 6px 13px;
             border-radius: 20px;
             font-size: 13px;
             margin: 5px 5px 5px 0;
         }
 
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            margin-top: 15px;
+            background: #0284c7;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            background: #0369a1;
+            transform: translateY(-2px);
+        }
+
+        .button-secondary {
+            background: #172033;
+            border: 1px solid #334155;
+        }
+
+        .button-secondary:hover {
+            background: #1e293b;
+        }
+
         .gallery {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 22px;
+            gap: 24px;
+            margin-top: 30px;
         }
 
         .gallery-item {
@@ -150,6 +182,12 @@
             border: 1px solid #1e293b;
             border-radius: 12px;
             overflow: hidden;
+            transition: 0.2s;
+        }
+
+        .gallery-item:hover {
+            border-color: #38bdf8;
+            transform: translateY(-3px);
         }
 
         .gallery-item img {
@@ -159,48 +197,65 @@
             background: #020617;
         }
 
-        .gallery-item .caption {
-            padding: 18px;
+        .caption {
+            padding: 20px;
         }
 
-        .gallery-item h3 {
+        .caption h3 {
             color: #38bdf8;
             font-size: 17px;
         }
 
-        .button {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 12px 20px;
-            background: #0284c7;
-            color: white;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .button:hover {
-            background: #0369a1;
+        .caption p {
+            font-size: 14px;
+            margin-bottom: 0;
         }
 
         .note {
             background: #172033;
             border-left: 4px solid #38bdf8;
-            padding: 18px;
-            border-radius: 5px;
-            margin-top: 20px;
+            padding: 22px;
+            border-radius: 6px;
+            margin-top: 25px;
+        }
+
+        .note p {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: #7dd3fc;
+            font-weight: bold;
         }
 
         footer {
             text-align: center;
-            padding: 30px;
+            padding: 35px 20px;
             border-top: 1px solid #1e293b;
             color: #64748b;
+            font-size: 14px;
         }
 
-        @media (max-width: 600px) {
+        footer a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                width: 90%;
+            }
+
             h1 {
-                font-size: 32px;
+                font-size: 34px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .hero {
+                padding: 65px 0 45px;
             }
 
             nav {
@@ -210,7 +265,15 @@
 
             nav a {
                 margin-left: 0;
-                margin-right: 12px;
+                margin-right: 14px;
+            }
+
+            section {
+                padding: 38px 0;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -221,8 +284,10 @@
 <header>
     <nav>
         <a href="../index.html" class="logo">Cybersecurity Portfolio</a>
+
         <div>
             <a href="../index.html">Home</a>
+            <a href="../index.html#about">About</a>
             <a href="../index.html#projects">Projects</a>
             <a href="../index.html#contact">Contact</a>
         </div>
@@ -231,16 +296,20 @@
 
 <main class="container">
 
+    <!-- HERO -->
+
     <div class="hero">
-        <p class="tag">Cybersecurity Coursework • Network Analysis</p>
+        <p class="tag">Cybersecurity Coursework | Network Analysis</p>
+
         <h1>Wireshark Traffic Tracing & Analysis</h1>
+
         <p class="subtitle">
-            A hands-on networking and cybersecurity lab focused on analyzing
-            packet captures, identifying network protocols, and understanding
-            how sensitive information can be exposed through unencrypted traffic.
+            A hands-on cybersecurity lab focused on examining network traffic,
+            analyzing packet communication, identifying protocol behavior,
+            and recognizing security risks associated with unencrypted data.
         </p>
 
-        <div style="margin-top: 20px;">
+        <div style="margin-top: 22px;">
             <span class="label">Wireshark</span>
             <span class="label">Packet Analysis</span>
             <span class="label">ICMP</span>
@@ -249,239 +318,413 @@
             <span class="label">Network Security</span>
         </div>
 
-        <a href="../index.html#projects" class="button">← Back to Projects</a>
+        <a href="../index.html#projects" class="button">
+            ← Back to Projects
+        </a>
+
+        <a href="#screenshots" class="button button-secondary">
+            View Lab Screenshots
+        </a>
     </div>
 
-    <section>
+    <!-- PROJECT OVERVIEW -->
+
+    <section id="overview">
         <h2>Project Overview</h2>
+
         <div class="card">
             <p>
-                In this lab, I used Wireshark to examine captured network traffic
-                and investigate how devices communicate across a network.
-                I applied protocol display filters, inspected packet details,
-                and reviewed traffic patterns to better understand network activity.
+                This project involved using Wireshark to trace and analyze
+                network traffic captured during a cybersecurity lab.
+                I examined packet communication between devices and used
+                display filters to focus on specific network protocols.
             </p>
 
             <p>
-                The lab involved examining ICMP traffic, DNS requests and responses,
-                and FTP communication. One of the main security observations was
-                that FTP can expose login information when it is transmitted
-                without encryption.
+                The lab included analyzing ICMP packets, DNS queries and
+                responses, and FTP traffic. By inspecting packet headers
+                and protocol details, I was able to better understand
+                how network communication works and what information
+                can be observed during traffic analysis.
             </p>
 
             <p>
-                This project helped me connect networking concepts with practical
-                cybersecurity analysis and understand how packet inspection can
-                help identify security weaknesses.
+                One important finding involved FTP communication.
+                The captured traffic demonstrated how login information
+                transmitted through an unencrypted protocol may be
+                exposed to someone monitoring the network.
+            </p>
+
+            <p>
+                This project helped me apply networking concepts in a
+                practical cybersecurity setting and understand how
+                packet analysis can support troubleshooting and security
+                investigations.
             </p>
         </div>
     </section>
 
-    <section>
-        <h2>Objectives</h2>
+    <!-- OBJECTIVES -->
+
+    <section id="objectives">
+        <h2>Project Objectives</h2>
+
         <div class="card">
             <ul>
-                <li>Examine captured network packets using Wireshark.</li>
-                <li>Use display filters to isolate specific protocols and traffic.</li>
-                <li>Analyze ICMP echo requests and replies.</li>
-                <li>Inspect DNS queries and responses.</li>
-                <li>Identify FTP communication and understand plaintext exposure.</li>
-                <li>Recognize potential security risks in network traffic.</li>
-                <li>Recommend ways to improve network communication security.</li>
+                <li>Examine captured network traffic using Wireshark.</li>
+                <li>Apply display filters to isolate specific protocols.</li>
+                <li>Analyze ICMP echo requests and echo replies.</li>
+                <li>Inspect DNS queries and server responses.</li>
+                <li>Identify FTP commands within captured traffic.</li>
+                <li>Understand the security risks of unencrypted communication.</li>
+                <li>Recognize potential network security weaknesses.</li>
+                <li>Recommend security improvements based on observed traffic.</li>
             </ul>
         </div>
     </section>
 
-    <section>
-        <h2>Traffic Analysis</h2>
+    <!-- ANALYSIS -->
+
+    <section id="analysis">
+        <h2>Network Traffic Analysis</h2>
 
         <div class="grid">
+
             <div class="card">
-                <h3>ICMP Analysis</h3>
+                <h3>ICMP Packet Analysis</h3>
+
                 <p>
-                    I filtered the capture for ICMP traffic and reviewed echo
-                    requests and replies. I examined the source and destination
-                    addresses, sequence information, and response time to
-                    understand how connectivity testing works.
+                    I used an ICMP display filter to isolate echo requests
+                    and replies within the packet capture. I reviewed
+                    source and destination addresses, packet sequence
+                    information, and response timing.
                 </p>
-                <p><strong>Key takeaway:</strong> ICMP packets can provide useful
-                information about connectivity and communication between hosts.</p>
+
+                <p>
+                    This helped me understand how ICMP is used for
+                    connectivity testing and how packet details can
+                    provide information about communication between hosts.
+                </p>
+
+                <p class="highlight">
+                    Key takeaway: Packet inspection can help verify
+                    connectivity and investigate network communication.
+                </p>
             </div>
 
             <div class="card">
-                <h3>DNS Analysis</h3>
+                <h3>DNS Traffic Analysis</h3>
+
                 <p>
-                    I examined DNS traffic to identify a domain name query and
-                    its corresponding response. I reviewed the client and DNS
-                    server addresses and observed a refused DNS response in
-                    the lab capture.
+                    I filtered DNS traffic to examine domain name
+                    queries and responses. I reviewed the client
+                    and DNS server information and investigated
+                    the response behavior shown in the capture.
                 </p>
-                <p><strong>Key takeaway:</strong> DNS packet inspection can help
-                troubleshoot name resolution and identify unusual responses.</p>
+
+                <p>
+                    The lab included a DNS response indicating
+                    that a query was refused. This demonstrated
+                    how packet analysis can help identify and
+                    investigate name resolution issues.
+                </p>
+
+                <p class="highlight">
+                    Key takeaway: DNS traffic inspection can
+                    support network troubleshooting.
+                </p>
             </div>
 
             <div class="card">
-                <h3>FTP Security Analysis</h3>
+                <h3>FTP Traffic Analysis</h3>
+
                 <p>
-                    I located FTP traffic and examined the commands exchanged
-                    between the client and server. The capture demonstrated
-                    how FTP can transmit usernames and passwords in plaintext.
+                    I applied an FTP display filter to locate
+                    communication between the client and server.
+                    I examined FTP commands and investigated
+                    how login information appeared in the capture.
                 </p>
-                <p><strong>Key takeaway:</strong> Unencrypted protocols can expose
-                sensitive information to anyone able to capture the traffic.</p>
+
+                <p>
+                    The lab demonstrated that traditional FTP
+                    does not encrypt authentication information
+                    by default, creating a risk if the traffic
+                    is intercepted.
+                </p>
+
+                <p class="highlight">
+                    Key takeaway: Unencrypted protocols can
+                    expose sensitive information during transmission.
+                </p>
             </div>
+
         </div>
     </section>
 
-    <section>
+    <!-- SCREENSHOTS -->
+
+    <section id="screenshots">
         <h2>Lab Screenshots</h2>
+
         <p>
-            The following screenshots document different parts of my
-            Wireshark traffic analysis lab.
+            The following screenshots document my Wireshark
+            traffic tracing and analysis lab. They show the
+            packet capture, protocol filtering, and inspection
+            of ICMP, DNS, and FTP traffic.
         </p>
 
         <div class="gallery">
 
             <div class="gallery-item">
-                <img src="../images/wireshark/icmp-analysis.png"
-                     alt="Wireshark ICMP packet analysis"
-                     loading="lazy">
+                <img
+                    src="../images/wireshark/01-icmp-packet-analysis.png"
+                    alt="Wireshark ICMP packet analysis"
+                    loading="lazy">
+
                 <div class="caption">
-                    <h3>ICMP Traffic</h3>
-                    <p>Examining ICMP packets and communication between hosts.</p>
+                    <h3>01. ICMP Packet Analysis</h3>
+                    <p>
+                        Examining ICMP packets and communication
+                        between network hosts.
+                    </p>
                 </div>
             </div>
 
             <div class="gallery-item">
-                <img src="../images/wireshark/dns-analysis.png"
-                     alt="Wireshark DNS packet analysis"
-                     loading="lazy">
+                <img
+                    src="../images/wireshark/02-icmp-packet-details.png"
+                    alt="ICMP packet details in Wireshark"
+                    loading="lazy">
+
                 <div class="caption">
-                    <h3>DNS Traffic</h3>
-                    <p>Reviewing DNS queries and server responses.</p>
+                    <h3>02. ICMP Packet Details</h3>
+                    <p>
+                        Reviewing packet fields, addresses,
+                        and ICMP protocol information.
+                    </p>
                 </div>
             </div>
 
             <div class="gallery-item">
-                <img src="../images/wireshark/ftp-analysis.png"
-                     alt="Wireshark FTP traffic analysis"
-                     loading="lazy">
+                <img
+                    src="../images/wireshark/03-dns-filtered-traffic.png"
+                    alt="DNS filtered traffic in Wireshark"
+                    loading="lazy">
+
                 <div class="caption">
-                    <h3>FTP Traffic</h3>
-                    <p>Inspecting FTP communication and plaintext exposure risks.</p>
+                    <h3>03. DNS Filtered Traffic</h3>
+                    <p>
+                        Isolating DNS packets to examine
+                        name resolution traffic.
+                    </p>
                 </div>
             </div>
 
             <div class="gallery-item">
-                <img src="../images/wireshark/packet-details.png"
-                     alt="Wireshark packet details view"
-                     loading="lazy">
+                <img
+                    src="../images/wireshark/04-dns-response-details.png"
+                    alt="DNS response packet details in Wireshark"
+                    loading="lazy">
+
                 <div class="caption">
-                    <h3>Packet Details</h3>
-                    <p>Inspecting packet fields and protocol information.</p>
+                    <h3>04. DNS Response Details</h3>
+                    <p>
+                        Inspecting DNS response information
+                        and server behavior.
+                    </p>
                 </div>
             </div>
 
             <div class="gallery-item">
-                <img src="../images/wireshark/packet-capture.png"
-                     alt="Wireshark packet capture overview"
-                     loading="lazy">
+                <img
+                    src="../images/wireshark/05-network-packet-capture.png"
+                    alt="Wireshark network packet capture overview"
+                    loading="lazy">
+
                 <div class="caption">
-                    <h3>Packet Capture</h3>
-                    <p>Reviewing captured traffic and applying display filters.</p>
+                    <h3>05. Network Packet Capture</h3>
+                    <p>
+                        Reviewing captured network traffic
+                        and packet activity.
+                    </p>
                 </div>
             </div>
 
             <div class="gallery-item">
-                <img src="../images/wireshark/ftp-credentials.png"
-                     alt="Wireshark FTP credential exposure demonstration"
-                     loading="lazy">
+                <img
+                    src="../images/wireshark/06-ftp-filtered-traffic.png"
+                    alt="FTP filtered traffic in Wireshark"
+                    loading="lazy">
+
                 <div class="caption">
-                    <h3>Plaintext Exposure</h3>
-                    <p>Demonstrating the risk of sending login information without encryption.</p>
+                    <h3>06. FTP Filtered Traffic</h3>
+                    <p>
+                        Filtering FTP packets to investigate
+                        client-server communication.
+                    </p>
                 </div>
             </div>
 
             <div class="gallery-item">
-                <img src="../images/wireshark/dns-filter.png"
-                     alt="Wireshark DNS display filter"
-                     loading="lazy">
+                <img
+                    src="../images/wireshark/07-ftp-user-command.png"
+                    alt="FTP user command packet inspection"
+                    loading="lazy">
+
                 <div class="caption">
-                    <h3>Display Filters</h3>
-                    <p>Using protocol filters to narrow down traffic for analysis.</p>
+                    <h3>07. FTP User Command</h3>
+                    <p>
+                        Examining FTP login commands and
+                        understanding plaintext exposure risks.
+                    </p>
                 </div>
             </div>
 
         </div>
 
         <div class="note">
-            <strong>Privacy note:</strong> Screenshots included in this portfolio
-            should not display real passwords or other sensitive credentials.
-            Any exposed lab credentials should be blurred or redacted before
-            publishing.
+            <p>
+                <strong>Security Note:</strong>
+                Unencrypted FTP may expose authentication information
+                in captured traffic. Sensitive credentials should
+                never be published in a public portfolio.
+            </p>
         </div>
     </section>
 
-    <section>
+    <!-- FINDINGS -->
+
+    <section id="findings">
         <h2>Findings & Security Recommendations</h2>
 
         <div class="card">
-            <h3>Finding: FTP can expose credentials</h3>
+            <h3>Finding: Unencrypted FTP Communication</h3>
+
             <p>
-                FTP does not encrypt login information by default. If traffic
-                is captured on a network, transmitted credentials may be
-                readable in the packet data.
+                The packet capture demonstrated that traditional
+                FTP can transmit authentication information
+                without encryption. If someone can capture
+                the network traffic, sensitive information
+                may be exposed.
             </p>
 
             <h3>Recommendations</h3>
+
             <ul>
-                <li>Use SFTP or FTPS instead of unencrypted FTP.</li>
-                <li>Encrypt sensitive network communication.</li>
-                <li>Use secure remote access methods such as VPNs when appropriate.</li>
-                <li>Apply network segmentation and access controls.</li>
-                <li>Monitor network traffic for suspicious or unexpected activity.</li>
+                <li>
+                    Use SFTP or FTPS instead of traditional
+                    unencrypted FTP.
+                </li>
+
+                <li>
+                    Encrypt sensitive information during
+                    network transmission.
+                </li>
+
+                <li>
+                    Apply access controls to limit who can
+                    access network resources.
+                </li>
+
+                <li>
+                    Use network segmentation to reduce
+                    unnecessary communication between systems.
+                </li>
+
+                <li>
+                    Monitor network traffic for suspicious
+                    or unexpected activity.
+                </li>
+
+                <li>
+                    Review network protocols and services
+                    to identify insecure configurations.
+                </li>
             </ul>
         </div>
     </section>
 
-    <section>
+    <!-- SKILLS -->
+
+    <section id="skills">
         <h2>Skills Demonstrated</h2>
+
         <div class="card">
             <span class="label">Wireshark</span>
             <span class="label">Packet Inspection</span>
-            <span class="label">Network Protocols</span>
-            <span class="label">ICMP Analysis</span>
-            <span class="label">DNS Troubleshooting</span>
-            <span class="label">FTP Security</span>
+            <span class="label">Network Traffic Analysis</span>
+            <span class="label">ICMP</span>
+            <span class="label">DNS</span>
+            <span class="label">FTP</span>
             <span class="label">Display Filters</span>
+            <span class="label">Protocol Analysis</span>
+            <span class="label">Network Troubleshooting</span>
             <span class="label">Security Risk Identification</span>
             <span class="label">Technical Documentation</span>
         </div>
     </section>
 
-    <section>
+    <!-- LEARNING -->
+
+    <section id="learning">
         <h2>What I Learned</h2>
+
         <div class="card">
             <p>
-                This lab gave me more experience analyzing network traffic
-                instead of only relying on networking theory. I learned how
-                to filter packets, inspect protocol details, and recognize
-                how unencrypted communication can create security risks.
+                This lab gave me practical experience analyzing
+                network traffic instead of only learning networking
+                concepts in theory. I learned how to apply display
+                filters, inspect packet details, and investigate
+                communication between devices.
             </p>
 
             <p>
-                It also helped me understand how Wireshark can be used
-                during troubleshooting, network monitoring, and security
-                investigations.
+                I also gained a better understanding of how
+                unencrypted protocols can create security risks
+                and how tools like Wireshark can help identify
+                potential weaknesses.
+            </p>
+
+            <p>
+                These skills are useful in network troubleshooting,
+                security monitoring, and investigating suspicious
+                network activity.
             </p>
         </div>
+    </section>
+
+    <!-- BACK TO PORTFOLIO -->
+
+    <section>
+        <h2>Explore My Portfolio</h2>
+
+        <p>
+            View my other cybersecurity coursework and projects
+            on my academic portfolio.
+        </p>
+
+        <a href="../index.html#projects" class="button">
+            View All Projects
+        </a>
+
+        <a href="../index.html" class="button button-secondary">
+            Return to Homepage
+        </a>
     </section>
 
 </main>
 
 <footer>
-    <p>Cybersecurity Academic Portfolio | ODU Cybersecurity Student</p>
+    <p>
+        Cybersecurity Academic Portfolio |
+        <a href="../index.html">Home</a>
+    </p>
+
+    <p style="margin-top: 10px;">
+        Cybersecurity Student | Old Dominion University
+    </p>
 </footer>
 
 </body>
 </html>
+
